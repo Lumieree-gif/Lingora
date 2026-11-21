@@ -182,7 +182,6 @@ html.ld-on main{display:none}html.ld-on #isl,html.ld-on #mo,html.ld-on #fabw{dis
 .ld-n b{font:italic 700 24px var(--f-serif);letter-spacing:.06em}
 .ld-n button{font:600 13px var(--f-sans);color:inherit;padding:8px 18px;border:1px solid var(--bd);border-radius:999px;background:none;cursor:pointer;transition:.2s}
 .ld-n button:hover{background:var(--tx);color:var(--bg)}
-.ld-main{position:absolute;inset:0;z-index:0;pointer-events:none}
 .ld-s{position:relative;z-index:1;max-width:1100px;min-height:100vh;margin:0 auto;padding:12vh 20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .ld-s.hr{min-height:calc(100vh - 72px);padding-top:2vh;align-items:center;text-align:center}
 .ld-s.r{align-items:flex-end;text-align:right}.ld-s.r .ld-d{margin-left:auto}
@@ -203,7 +202,6 @@ html.ld-on main{display:none}html.ld-on #isl,html.ld-on #mo,html.ld-on #fabw{dis
 .ld-bd text{font:700 15px var(--f-sans);letter-spacing:2px;fill:#14102e}
 @keyframes sp{to{transform:rotate(360deg)}}
 .ld-bd b{font-size:28px}
-@media(min-width:1000px){.ld-s{width:min(960px,calc(100% - 340px))}}
 .pv{width:min(580px,100%);margin:34px auto 0;border-radius:20px;background:var(--card);border:1px solid var(--bd);overflow:hidden;box-shadow:0 30px 70px -30px #000;text-align:left;font-family:var(--f-sans);color:var(--tx)}
 .pvb{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--bd)}
 .pvb i{width:9px;height:9px;border-radius:50%;background:var(--bd)}
@@ -227,8 +225,7 @@ html.ld-on main{display:none}html.ld-on #isl,html.ld-on #mo,html.ld-on #fabw{dis
 .sc4 svg{width:100%;height:auto}
 .pvc{fill:none;stroke:#c4b5fd;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 .pvp{fill:#c4b5fd}.pvx{stroke:var(--bd);stroke-width:1}
-@media(min-width:1000px){.ld-s:not(.hr){max-width:min(960px,calc(100% - 340px))}}
-@media(max-width:999px){.ld-s:not(.hr){padding-left:46px;padding-right:46px}.pbox{width:20px;height:30px}}@media(max-width:700px){.ld-bd{top:auto;bottom:2%}}
+@media(max-width:700px){.ld-bd{top:auto;bottom:2%}}
 /* ===== Chat AI di Home ===== */
 #cw.home{position:static;display:block!important;width:auto;height:auto;max-height:none;margin:22px 0 28px;padding:30px 22px 22px;transform:none;opacity:1;pointer-events:all;overflow:visible;border:1px solid rgba(255,255,255,.1);border-radius:26px;color:#f6eedc;background:radial-gradient(ellipse at 50% 0,rgba(168,85,247,.16),transparent 65%),rgba(8,9,18,.8);box-shadow:0 24px 60px -30px #000}
 #cw.home #cb{display:block}
@@ -290,7 +287,7 @@ html.ld-on main{display:none}html.ld-on #isl,html.ld-on #mo,html.ld-on #fabw{dis
 .paused *{animation-play-state:paused!important}
 
 /* ===== Home (dashboard lebar) ===== */
-#app.wide{max-width:1180px}
+#app.wide{max-width:min(1480px,100%);padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
 .hm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.hm>*{min-width:0}
 .hm-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:6px}
 .hm-top .hh{margin:2px 0 8px}.hm-top .mc{width:auto;min-width:min(100%,330px);margin:0}
@@ -360,7 +357,7 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 .gf[data-open] .gf-sheet:hover,.gf-sheet:focus-visible{transform:translate(calc(var(--s)*var(--sp)),calc(var(--lf) - var(--d)*var(--stk) - 18px));transition-delay:0s;outline:2px solid #c4b5fd}
 .gf-sheet b{display:block;font:560 13px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gf-sheet small{display:block;margin-top:3px;font:10px ui-monospace,monospace;color:#6b6585}
-.gf-fr{position:absolute;left:0;top:74px;width:340px;height:198px;z-index:10;clip-path:path('M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z');-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.4) 45%,rgba(20,16,44,.55));transform-origin:50% 100%;transform:perspective(760px) rotateX(var(--hg));transition:transform .8s cubic-bezier(.34,1.36,.5,1)}
+.gf-fr{position:absolute;left:0;top:74px;width:340px;height:198px;z-index:10;clip-path:path('M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z');-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.2) 45%,rgba(20,16,44,.6));transform-origin:50% 100%;transform:perspective(760px) rotateX(var(--hg));transition:transform .8s cubic-bezier(.34,1.36,.5,1)}
 .gf-hit{all:unset;position:absolute;inset:0;cursor:pointer}
 .gf-hit:focus-visible{outline:3px solid #c4b5fd;outline-offset:-3px}
 .gf-lb{position:absolute;left:28px;bottom:30px;color:#fff;pointer-events:none}
@@ -372,9 +369,34 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 .gf-empty{margin:-6px 0 10px;font-size:.9rem;color:var(--mu)}
 @media(prefers-reduced-motion:reduce){.gf *{transition-duration:0s!important}}
 /* ===== Waypoint belah ketupat ===== */
-.pbox{position:absolute;left:0;top:0;width:24px;height:36px;opacity:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 8px rgba(196,181,253,.55))}
-.pbox i{display:block;width:100%;height:100%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(180deg,#f5f3ff,#c4b5fd 45%,#6d5de8)}
-#ld.cube .pbox{opacity:1}
+
+/* ===== AI tutor: kirim file ===== */
+.pi-files{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.pi-files:empty{display:none}
+.pi-f{display:flex;align-items:center;gap:8px;max-width:100%;padding:4px 6px 4px 4px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-size:12px;animation:aiPop .35s cubic-bezier(.34,1.4,.5,1) both}
+.pi-f img{width:28px;height:28px;border-radius:8px;object-fit:cover}
+.pi-f i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#c4b5fd;color:#14102e;font:700 9px/1 var(--f-mono);font-style:normal}
+.pi-f>span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi-f button{all:unset;cursor:pointer;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--mu)}
+.pi-f button:hover{background:var(--bd);color:var(--tx)}
+.bb .fl{margin-top:6px;font-size:12px;opacity:.85}
+/* ===== Landing preview: archive + file ===== */
+.pvs>div{will-change:opacity}
+.pvsv{position:relative;height:30px;margin-bottom:10px}
+.pvs1,.pvs2{position:absolute;left:0;top:0;padding:4px 12px;border:1px solid var(--bd);border-radius:999px;font:600 12px var(--f-sans)}
+.pvs2{opacity:0;border-color:#c4b5fd;color:#c4b5fd}
+.pvfl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pvfi{padding:26px 10px 12px;border-radius:12px;background:linear-gradient(180deg,#fff,#f1ecff);color:#18132b;font:600 12px var(--f-sans);box-shadow:0 8px 18px -8px rgba(10,12,30,.4)}
+.pvlb{margin-top:12px;font:12px var(--f-mono);color:var(--mu)}
+.pvfc{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:4px 12px 4px 4px;border:1px solid var(--bd);border-radius:12px;font-size:12px}
+.pvfc i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#c4b5fd;color:#14102e;font:700 9px var(--f-mono);font-style:normal}
+/* ===== Home: lebih lebar, horizontal ===== */
+@media(min-width:901px){
+  .hab,.faq{grid-column:1/-1}
+  .hab-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+  .faq>.tag,.faq>.hs-t{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -885,7 +907,7 @@ function mountArchive(){
     ${n?'<button class="gf-key" id="gfc" aria-label="Clear archive"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>':""}</div></div>${n?"":'<p class="gf-empty">Tap ☆ Save on a topic to keep it here.</p>'}`;
   const g=$("gf"),fl=$("gfl"),hit=$("gfh");let open=false;
   const set=o=>{open=o;g.toggleAttribute("data-open",o);hit.setAttribute("aria-expanded",o);fl.inert=!o};set(false);
-  const fit=()=>g.style.setProperty("--k",Math.min(1,(h.clientWidth||340)/340)),ro=new ResizeObserver(fit);fit();ro.observe(h);
+  const fit=()=>g.style.setProperty("--k",Math.min(.7,(h.clientWidth||340)/340)),ro=new ResizeObserver(fit);fit();ro.observe(h);
   const out=e=>{if(!g.contains(e.target))set(false)};document.addEventListener("pointerdown",out);
   FX.push({kill(){ro.disconnect();document.removeEventListener("pointerdown",out)}});
   hit.onclick=()=>set(!open);
@@ -1190,15 +1212,17 @@ function renderChat(force){
   $("cm2").scrollTop=1e6;
 }
 const MAX_TURNS=8;
+let ATT=[];
 let PREF=0,EFF=1;
-async function ask(q){
-  q=(q||"").trim();
+async function ask(q,files){
+  files=files||[];q=(q||"").trim();
   if(!q||thinking)return;
   const key=ST.get("lg-key");
-  if(!key){renderChat(true);return}
+  if(!key){ATT.push(...files);renderChat(true);return}
   thinking=true;
-  bub("u",esc(q));
-  chat.push({role:"user",parts:[{text:q}]});
+  bub("u",esc(q)+(files.length?'<div class="fl">'+files.map(f=>"📎 "+esc(f.name)).join("<br>")+"</div>":""));
+  const um={role:"user",parts:[{text:q},...files.map(f=>({inlineData:{mimeType:f.mime,data:f.data}}))]};
+  chat.push(um);
   const ci=$("ci");if(ci)ci.value="";
   const el=bub("a",'<span class="dots"><i></i><i></i><i></i></span>');
   const sys="You are Lingora’s AI tutor for English Education students. Reply in clear English, in under 170 words unless asked for more, with short examples. The student is currently studying: "+(ctx||"the Lingora home page")+"."+["\nKeep it very short.","","\nBe thorough, with a few examples."][EFF]+arcCtx();
@@ -1244,12 +1268,12 @@ async function ask(q){
       }catch(e){err="Network error. Check your connection.";break}
     }
   }finally{
-    if(out){chat.push({role:"model",parts:[{text:out}]});el.innerHTML=fmt(out)}
+    if(out){um.parts=[{text:q+(files.length?"\n[files: "+files.map(f=>f.name).join(", ")+"]":"")}];chat.push({role:"model",parts:[{text:out}]});el.innerHTML=fmt(out)}
     else{
       chat.pop();
       el.classList.add("err");
       el.innerHTML=esc(err||"No response from the model.")+"<br><small>Check your key (⚙).</small>";
-      const c2=$("pi-ta");if(c2){c2.value=q;c2.dispatchEvent(new Event("input"))}
+      const c2=$("pi-ta");if(c2){c2.value=q;c2.dispatchEvent(new Event("input"))}if(files.length){ATT.push(...files);window.renderAtt&&window.renderAtt()}
     }
     thinking=false;scroll();
   }
@@ -1274,6 +1298,7 @@ function mountPromptInput(root){
 
   // Build DOM
   root.innerHTML=`
+    <div class="pi-files" id="pi-files"></div>
     <div class="pi-wrap" id="pi-wrap">
       <div class="pi-card" id="pi-card">
         <div class="pi-top-fade" id="pi-top-fade"></div>
@@ -1298,7 +1323,7 @@ function mountPromptInput(root){
             </svg>
             <span id="pi-effort-label">${EFFORTS[1]}</span>
           </button>
-          <button class="pi-clear" id="pi-clear-btn" title="Clear chat" style="margin-left:auto">↺</button>
+          <button class="pi-clear" id="pi-attach" title="Attach a file" aria-label="Attach a file" style="margin-left:auto">+</button><input type="file" id="pi-file" hidden multiple accept="image/*,application/pdf,text/plain,.txt,.md"><button class="pi-clear" id="pi-clear-btn" title="Clear chat" style="margin-left:4px">↺</button>
           <button class="pi-action-btn" id="pi-key-btn" title="API key" style="margin-left:4px">⚙</button>
         </div>
         <div class="pi-wave" id="pi-wave">
@@ -1326,7 +1351,7 @@ function mountPromptInput(root){
   function setTransition(s){card.style.transition=s?SMOOTH:SPRING}
 
   function getValue(){return ta.value}
-  function hasValue(){return ta.value.trim()!==""}
+  function hasValue(){return ta.value.trim()!==""||ATT.length>0}
 
   function syncHeight(){
     ta.style.height="0px";
@@ -1422,8 +1447,9 @@ function mountPromptInput(root){
 
   function doSubmit(){
     const q=ta.value.trim();
-    if(!q)return;
-    ask(q);
+    if(!q&&!ATT.length)return;
+    const fs=ATT.splice(0);window.renderAtt();
+    ask(q||"Please explain this file.",fs);
     ta.value="";
     smooth=true;setTransition(true);
     syncHeight();
@@ -1462,6 +1488,24 @@ function mountPromptInput(root){
   effortBtn.onclick=e=>{e.stopPropagation();effortIdx=(effortIdx+1)%EFFORTS.length;EFF=effortIdx;updateEffortIcon()};
 
   clearBtn.onmousedown=e=>e.preventDefault();
+  const fileIn=$("pi-file"),chips=$("pi-files");
+  window.renderAtt=()=>{
+    chips.innerHTML=ATT.map((f,i)=>`<span class="pi-f">${f.mime.startsWith("image/")?`<img src="data:${f.mime};base64,${f.data}" alt="">`:`<i>${esc((f.name.split(".").pop()||"file").slice(0,4).toUpperCase())}</i>`}<span>${esc(f.name)}</span><button type="button" data-i="${i}" aria-label="Remove file">×</button></span>`).join("");
+    updateSendBtn();
+  };
+  chips.onclick=e=>{const b=e.target.closest("button");if(b){ATT.splice(+b.dataset.i,1);window.renderAtt()}};
+  $("pi-attach").onmousedown=e=>e.preventDefault();
+  $("pi-attach").onclick=e=>{e.stopPropagation();fileIn.click()};
+  fileIn.onchange=async()=>{
+    const fs=[...fileIn.files];fileIn.value="";
+    for(const f of fs){
+      if(ATT.length>=3||f.size>4e6){say("Up to 3 files, 4 MB each.");break}
+      if(!(/^(image\/|application\/pdf|text\/)/.test(f.type)||/\.(txt|md)$/i.test(f.name))){say("Images, PDF or text only.");continue}
+      const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]||"");fr.readAsDataURL(f)});
+      ATT.push({name:f.name,mime:(!f.type||f.type.startsWith("text/"))?"text/plain":f.type,data});
+    }
+    window.renderAtt();if(!expanded)expand();
+  };
   clearBtn.onclick=e=>{e.stopPropagation();chat.length=0;renderChat()};
 
   keyBtn.onmousedown=e=>e.preventDefault();
@@ -1475,42 +1519,7 @@ function mountPromptInput(root){
   card.style.height="52px";
   card.style.overflow="hidden";
   updateEffortIcon();
-  updateSendBtn();
-}
-function ldPath(l){
-  if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches)return null;
-  const box=l.querySelector(".pbox");if(!box)return null;
-  l.classList.add("cube");
-  const secs=[...l.querySelectorAll(":scope > .ld-s")];
-  let G=null,px=null;
-  const setX=gsap.quickSetter(box,"x","px"),setY=gsap.quickSetter(box,"y","px");
-  gsap.set(box,{xPercent:-50,yPercent:-50});
-  const measure=()=>{ /* sisi kiri/kanan di samping teks + celah antar bagian */
-    const W=l.clientWidth,desk=W>=1000,ct=desk?Math.min(960,W-340):W,gut=desk?(W-ct)/2:46,bounds=[];
-    for(let i=0;i<secs.length-1;i++){
-      const a=secs[i],b=secs[i+1],gap=b.offsetTop-(a.offsetTop+a.offsetHeight);
-      bounds.push({y:a.offsetTop+a.offsetHeight+gap/2,w:Math.max(12,gap*.4)});
-    }
-    G={XL:gut/2,XR:W-gut/2,bounds};
-  };
-  const target=()=>{ /* y mengikuti tengah layar; x pindah sisi hanya saat tengah layar ada di celah antar bagian */
-    const y=innerHeight/2-l.getBoundingClientRect().top;
-    let v=0;
-    G.bounds.forEach((b,i)=>{const t=gsap.utils.clamp(0,1,(y-(b.y-b.w))/(2*b.w)),k=t*t*(3-2*t);v+=(i%2?-1:1)*k});
-    return{x:G.XR+(G.XL-G.XR)*gsap.utils.clamp(0,1,v),y};
-  };
-  const tick=()=>{
-    if(!G)return;
-    const r=l.getBoundingClientRect(),t=target();
-    if(px===null)px=t.x;
-    px+=(t.x-px)*.16;
-    setX(px);setY(t.y);
-    box.style.opacity=r.bottom>0&&r.top<innerHeight?"":"0";
-  };
-  measure();
-  const ro=new ResizeObserver(measure);ro.observe(l);
-  gsap.ticker.add(tick);
-  return{kill(){gsap.ticker.remove(tick);ro.disconnect();l.classList.remove("cube")}};
+  window.renderAtt();
 }
 function ldPreview(l){
   const pv=l.querySelector(".pv");
@@ -1520,6 +1529,8 @@ function ldPreview(l){
   show(".sc1");tl.from(".sc1 .pvk",{y:18,opacity:0,stagger:.12,duration:.4},"<.2").to(".sc1 .pvk:first-child",{borderColor:"#c4b5fd",scale:1.04,duration:.3},">.4");hide(".sc1");
   show(".sc2");tl.from(".sc2 .pvo",{x:-16,opacity:0,stagger:.12,duration:.35},"<.2").to(".sc2 .o2",{background:"rgba(74,222,128,.2)",borderColor:"#4ade80",duration:.3},">.4").from(".sc2 .pve",{opacity:0,y:8,duration:.4},">");hide(".sc2");
   show(".sc3");tl.from(".sc3 .pvu",{y:14,opacity:0,duration:.4},"<.2").from(".sc3 .pva",{y:14,opacity:0,duration:.4},">.1").set(".sc3 .pvt",{opacity:0},"<").to(".sc3 .pvd",{opacity:0,duration:.2},">1").to(".sc3 .pvt",{opacity:1,duration:.4},"<");hide(".sc3");
+  show(".sc5");tl.from(".sc5 .pvs1",{opacity:0,y:8,duration:.3},"<.2").to(".sc5 .pvs1",{opacity:0,duration:.2},">.4").fromTo(".sc5 .pvs2",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},"<").from(".sc5 .pvfi",{y:34,opacity:0,rotation:(i)=>(i-1)*6,stagger:.12,duration:.5,ease:"back.out(1.6)"},">-.05").from(".sc5 .pvlb",{opacity:0,duration:.3},">");hide(".sc5");
+  show(".sc6");tl.from(".sc6 .pvfc",{x:-18,opacity:0,duration:.4},"<.2").from(".sc6 .pvu",{y:14,opacity:0,duration:.35},">.1").from(".sc6 .pva",{y:14,opacity:0,duration:.35},">.1").set(".sc6 .pvt",{opacity:0},"<").to(".sc6 .pvd",{opacity:0,duration:.2},">.9").to(".sc6 .pvt",{opacity:1,duration:.4},"<");hide(".sc6");
   show(".sc4");tl.fromTo(".sc4 .pvc",{strokeDashoffset:1},{strokeDashoffset:0,duration:1,ease:"power1.inOut"},"<.2").from(".sc4 .pvp",{opacity:0,scale:0,transformOrigin:"50% 50%",duration:.3},">");hide(".sc4");
   const st=ScrollTrigger.create({trigger:pv,start:"top 90%",end:"bottom 10%",onToggle:x=>x.isActive?tl.play():tl.pause()});
   return{kill(){st.kill();tl.kill()}};
@@ -1531,14 +1542,15 @@ function buildLanding(){
   <div class="sc sc1"><div class="pvh">Courses</div><div class="pvg">${COURSES.slice(0,4).map((c,k)=>`<div class="pvk"><b>0${k+1}</b>${c.t}</div>`).join("")}</div></div>
   <div class="sc sc2"><div class="pvh">Quiz</div><div class="pvq">Which word has the /θ/ sound?</div><div class="pvo">this</div><div class="pvo o2">think</div><div class="pvo">then</div><div class="pve">✓ Correct. “think” starts with the voiceless /θ/.</div></div>
   <div class="sc sc3"><div class="pvh">AI tutor</div><div class="pvu">How do I say “thought”?</div><div class="pva"><span class="pvd"><i></i><i></i><i></i></span><span class="pvt">/θɔːt/ — put your tongue between your teeth and blow air.</span></div></div>
+  <div class="sc sc5"><div class="pvh">Archive</div><div class="pvsv"><span class="pvs1">☆ Save</span><span class="pvs2">★ Saved</span></div><div class="pvfl"><div class="pvfi">Vowels</div><div class="pvfi">Stress</div><div class="pvfi">Minimal pairs</div></div><div class="pvlb">Archive · 3 items</div></div>
+  <div class="sc sc6"><div class="pvh">AI tutor · files</div><div class="pvfc"><i>PDF</i>notes.pdf</div><div class="pvu">Summarize this page</div><div class="pva"><span class="pvd"><i></i><i></i><i></i></span><span class="pvt">Key idea: the tongue goes between the teeth for /θ/.</span></div></div>
   <div class="sc sc4"><div class="pvh">Progress</div><svg viewBox="0 0 300 120"><path class="pvx" d="M10 20h280M10 60h280M10 100h280"/><path class="pvc" pathLength="1" d="M10 100C50 96 70 60 110 66S190 30 290 14"/><circle class="pvp" cx="290" cy="14" r="5"/></svg></div></div></div>`;
   const S=(cls,fx,k,t,d,x)=>`<section class="ld-s ${cls}"><div class="ld-k">${k}</div><h2 class="ld-t" data-fx="${fx}">${t}</h2><p class="ld-d">${d}</p>${x||""}</section>`;
   l.innerHTML=`<div class="ld-n"><b>Lingora</b><button data-go>Start learning</button></div>
-  <div class="ld-main"><div class="pbox"><i></i></div></div>
   <section class="ld-s hr"><h1 class="ld-h" data-speed="0.88" aria-label="Lingora">${"LINGORA".split("").map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join("")}</h1><p class="ld-sub" data-fx="chars">English courses, made simple.</p><div class="ld-cue">Scroll ↓</div>
   <button class="ld-bd" data-go aria-label="Start learning"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#bp" textLength="480" lengthAdjust="spacing">START LEARNING FOR FREE • START LEARNING FOR FREE •</textPath></text></svg><b>↗</b></button></section>
   ${S("","lines","01 · What is Lingora","A study space for English Education students.","No clutter. Notes, quizzes and a tutor, all in one place.")}
-  ${S("c","words","Preview","See it in action.","Courses, quizzes, the AI tutor and your progress curve, all in one place.",PV)}
+  ${S("c","words","Preview","See it in action.","Courses, quizzes, your archive, files for the AI tutor, and a progress curve.",PV)}
   ${S("c","words","02 · Study materials",`${nT} topics across ${COURSES.length} courses.`,"Notes for every topic, with YouTube links for extra practice.")}
   ${S("r","chars","03 · Quizzes","Test yourself.",`${nQ} multiple-choice questions with instant feedback and an explanation for every answer.`)}
   ${S("c","words","04 · AI tutor","Stuck? Just ask.","Open the tutor from the menu and ask anything. You get a short explanation with examples from Gemini. You bring your own API key.")}
@@ -1546,7 +1558,7 @@ function buildLanding(){
   ${S("","rand","Ready?","Start learning. It's free.","No account needed. Everything stays in your browser.",'<button class="ld-go" data-go>Start learning →</button>')}`;
   document.getElementById("smooth-content").prepend(l);document.documentElement.classList.add("ld-on");
   const T=[];let cube=null;
-  if(window.gsap&&window.SplitText&&window.ScrollTrigger){l.classList.add("fx");fxText(l,T,"top 80%");cube=ldPath(l);const pvk=ldPreview(l);pvk&&T.push(pvk)}
+  if(window.gsap&&window.SplitText&&window.ScrollTrigger){l.classList.add("fx");fxText(l,T,"top 80%");const pvk=ldPreview(l);pvk&&T.push(pvk)}
   const enter=()=>nav(()=>{T.forEach(x=>x.kill());cube&&cube.kill();l.remove();document.documentElement.classList.remove("ld-on");homeFx()},"Lingora");
   l.querySelectorAll("[data-go]").forEach(b=>b.onclick=enter);
 }
