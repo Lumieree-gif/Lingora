@@ -542,6 +542,11 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 .mo-lab-done{color:#34d399;font-weight:600}
 .mo-reset{position:absolute;left:50%;top:calc(46% + 91px);transform:translateX(-50%);padding:8px 16px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.06);color:#e5e7f0;font:500 13px var(--f-sans);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
 .mo-root[data-phase=answered] .mo-reset{opacity:1;pointer-events:auto}.mo-reset:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+.mo-hist{margin:18px 0 0;display:grid;gap:10px}.mo-hist:empty{display:none}
+.mo-hh{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.mo-hc{all:unset;cursor:pointer;padding:4px 10px;border:1px solid var(--bd);border-radius:999px;font:500 12px var(--f-sans);letter-spacing:0;text-transform:none;color:var(--mu)}.mo-hc:hover{color:var(--tx)}.mo-hc:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+.mo-hi{padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);-webkit-backdrop-filter:var(--gb);backdrop-filter:var(--gb);animation:aiPop .4s cubic-bezier(.34,1.4,.5,1) both}
+.mo-hi small{display:block;margin-bottom:4px;font:12px var(--f-sans);color:var(--mu)}.mo-hi p{margin:0;font:14px/1.5 var(--f-sans);color:var(--tx);-webkit-user-select:text;user-select:text}
 .mo-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* ===== Skala tampilan seluruh web (ubah --ui-zoom: 1 = ukuran asli, .8 = lebih kecil) ===== */
 :root{--ui-zoom:.85}
@@ -1605,28 +1610,31 @@ return function(host,onSubmit,first){
     <canvas class="mo-orb" aria-hidden="true"></canvas><div class="mo-pulse" aria-hidden="true"></div>
     <div class="mo-answer" tabindex="-1" role="group" aria-label="${COPY.answerTitle}"><div class="mo-a-head"><i class="mo-a-dot" aria-hidden="true"></i><span>${COPY.answerTitle}</span></div><div class="mo-a-body"></div></div>
    </div></div>
-  <div class="mo-status" aria-hidden="true"></div><button type="button" class="mo-reset">${COPY.reset}</button><div class="mo-live" role="status" aria-live="polite"></div></div>`;
+  <div class="mo-status" aria-hidden="true"></div><button type="button" class="mo-reset">${COPY.reset}</button><div class="mo-live" role="status" aria-live="polite"></div></div><div class="mo-hist"></div>`;
   const q=s=>host.querySelector(s),root=q(".mo-root"),actor=q(".mo-actor"),form=q(".mo-input"),input=q(".mo-field"),send=q(".mo-send"),status=q(".mo-status"),body=q(".mo-a-body"),answer=q(".mo-answer"),live=q(".mo-live");
   const isLight=()=>getComputedStyle(document.documentElement).getPropertyValue("--au-blend").trim()==="multiply",setMode=()=>{const l=isLight();root.dataset.mode=l?"l":"d";PAL=l?PAL_L:PAL_D};setMode();
   const mo=new MutationObserver(setMode);mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});const mqc=matchMedia("(prefers-color-scheme: dark)");mqc.addEventListener("change",setMode);
+  const HK="qz-aih",hget=()=>{try{return JSON.parse(ST.get(HK)||"[]")}catch(e){return[]}};let hist2=hget(),curQ="",curA="";const hbox=host.querySelector(".mo-hist");
+  const drawH=()=>{hbox.innerHTML=hist2.length?`<div class="mo-hh"><span>Previous answers</span><button type="button" class="mo-hc">Clear</button></div>`+hist2.slice().reverse().map(x=>`<article class="mo-hi"><small>${esc2(x.q)}</small><p>${esc2(x.a)}</p></article>`).join(""):"";const c=hbox.querySelector(".mo-hc");if(c)c.onclick=()=>{hist2=[];ST.set(HK,"[]");drawH()}};
+  const keep=()=>{if(!curA)return;hist2.push({q:curQ,a:curA.slice(0,1500)});hist2=hist2.slice(-20);ST.set(HK,JSON.stringify(hist2));curA="";drawH()};drawH();
   const mq=matchMedia("(prefers-reduced-motion: reduce)");let phase="idle",lbl={cur:COPY.labels[0],prev:null},typing=0;
   const drawLbl=()=>{status.innerHTML=(lbl.prev!==null?`<span class="mo-lab mo-out">${labelInner(lbl.prev)}</span>`:"")+`<span class="mo-lab mo-in">${labelInner(lbl.cur)}</span>`};drawLbl();
   const rt=createRuntime({root,mover:q(".mo-mover"),actor,form,ghosts:[...host.querySelectorAll(".mo-trail")],canvas:q(".mo-orb"),pulse:q(".mo-pulse"),status,getBody:()=>body,getSpeed:()=>1,isReduced:()=>mq.matches,
     ui:{setPhase:p=>{phase=p;root.dataset.phase=p},swapLabel:n=>{if(lbl.cur!==n){lbl={cur:n,prev:lbl.cur};drawLbl()}},resetLabel:()=>{lbl={cur:COPY.labels[0],prev:null};drawLbl()},
-      setAnswer:s=>{body.innerHTML=s.split(/\s+/).filter(Boolean).map(w=>`<span class="mo-w">${esc2(w)}</span> `).join("")},
+      setAnswer:s=>{if(s)curA=s;else keep();body.innerHTML=s.split(/\s+/).filter(Boolean).map(w=>`<span class="mo-w">${esc2(w)}</span> `).join("")},
       clearInput:()=>{input.value="";send.toggleAttribute("data-ready",false)},live:s=>{live.textContent=s},lock:on=>form.toggleAttribute("inert",on),
       idleReady:()=>{input.focus({preventScroll:true})},focusAnswer:()=>{answer.focus({preventScroll:true})}}});
   input.oninput=()=>{send.toggleAttribute("data-ready",!!input.value.trim());actor.setAttribute("data-typing","");clearTimeout(typing);typing=setTimeout(()=>actor.removeAttribute("data-typing"),300)};
   input.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter"&&(e.shiftKey||e.isComposing))e.preventDefault()};
   form.onsubmit=e=>{e.preventDefault();if(rt.busy()||phase!=="idle")return;const text=input.value.trim();
     if(!text){actor.removeAttribute("data-shake");void actor.offsetWidth;actor.setAttribute("data-shake","");actor.setAttribute("data-flash","");setTimeout(()=>{actor.removeAttribute("data-shake");actor.removeAttribute("data-flash")},260);return}
-    rt.start(text,{onSubmit,minThink:2600})};
+    curQ=text;rt.start(text,{onSubmit,minThink:2600})};
   q(".mo-reset").onclick=()=>{if(phase==="answered")rt.reset()};
   const onKey=e=>{if(e.key==="Escape"&&phase!=="idle"&&phase!=="reset"){e.preventDefault();rt.escape()}};addEventListener("keydown",onKey);
   const ro=new ResizeObserver(()=>{if(phase==="idle"&&!rt.busy())rt.home()});ro.observe(root);
   if(first){input.value=first;send.setAttribute("data-ready","");setTimeout(()=>form.requestSubmit(),350)}
   else if(matchMedia("(hover:hover)").matches)input.focus({preventScroll:true});
-  return{destroy(){removeEventListener("keydown",onKey);mo.disconnect();mqc.removeEventListener("change",setMode);ro.disconnect();clearTimeout(typing);rt.destroy()}};
+  return{destroy(){keep();removeEventListener("keydown",onKey);mo.disconnect();mqc.removeEventListener("change",setMode);ro.disconnect();clearTimeout(typing);rt.destroy()}};
 };
 })();
 
