@@ -488,7 +488,7 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 .hm .cc{padding:12px 14px}.hm .faq details{padding:11px 14px;border-radius:12px}.hm .faq summary{font-size:14px}
 .hm .cta-c .big{font-size:clamp(90px,12vw,150px)}
 /* ===== Archive di Home ===== */
-.hm .cta-c{grid-column:1/-1}.hm .arch.arch-side{grid-column:span 7;margin-top:6px;gap:16px 24px}.hm .arch-side>div:first-child{flex:1 1 200px}@media(max-width:900px){.hm .arch.arch-side{grid-column:1/-1}}
+.hm .arch.arch-side{grid-column:span 6;margin-top:6px;gap:12px 20px;flex-wrap:nowrap}.hm .arch-side>div:first-child{flex:1 1 0;min-width:0}.hm .arch-side p{font-size:13px}@media(min-width:901px){.hm .pg-c{grid-row:auto}.hm .cta-c{align-self:start}}@media(max-width:900px){.hm .arch.arch-side{grid-column:1/-1;flex-wrap:wrap}.hm .arch-side>div:first-child{flex:1 1 220px}}
 .arch{grid-column:1/-1;margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}.arch>div:first-child{flex:1 1 280px;max-width:46ch}.arch #arc{flex:none;margin:0}
 /* ===== AI tutor: orb + kolom ketik ===== */
 #cw.home[hidden]{display:none!important}
@@ -543,6 +543,9 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 .mo-reset{position:absolute;left:50%;top:calc(46% + 91px);transform:translateX(-50%);padding:8px 16px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.06);color:#e5e7f0;font:500 13px var(--f-sans);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
 .mo-root[data-phase=answered] .mo-reset{opacity:1;pointer-events:auto}.mo-reset:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 .mo-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ===== Skala tampilan seluruh web (ubah --ui-zoom: 1 = ukuran asli, .8 = lebih kecil) ===== */
+:root{--ui-zoom:.85}
+@media(min-width:901px){main,#sb,.fab-wrap{zoom:var(--ui-zoom)}}
 </style>
 </head>
 <body>
