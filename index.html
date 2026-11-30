@@ -543,12 +543,12 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 @keyframes pb-stop{0%,100%{scale:1;opacity:.85}50%{scale:1.18;opacity:1}}
 @keyframes pb-chipin{from{opacity:0}}@keyframes pb-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
 /* ===== Prompt Bond: panggung membran ===== */
-.pb{--ink:#1a1620;--pk:#F0A4CC;--ol:#A8BC75;--bl:#95BAE8;--ye:#F1D369;--pkd:#d693b7;--old:#96a86a;--bld:#86a6cf;--yed:#d6bc60;--br:#9C3E6E;--bo:#fff;--gl:rgba(251,244,230,.78);--ed:rgba(20,41,90,.16);position:relative;display:flex;align-items:center;justify-content:center;min-height:700px;padding:116px 0 18px;isolation:isolate;color:var(--tx)}
+.pb{--pw:min(1200px,calc(100vw - 48px),calc(100% + 600px));width:var(--pw);margin-left:calc((100% - var(--pw))/2);box-sizing:border-box;--ink:#1a1620;--pk:#F0A4CC;--ol:#A8BC75;--bl:#95BAE8;--ye:#F1D369;--pkd:#d693b7;--old:#96a86a;--bld:#86a6cf;--yed:#d6bc60;--br:#9C3E6E;--bo:#fff;--gl:rgba(251,244,230,.78);--ed:rgba(20,41,90,.16);position:relative;display:flex;align-items:center;justify-content:center;min-height:700px;padding:116px 0 18px;isolation:isolate;color:var(--tx)}
 :root[data-theme=dark] .pb{--ink:#F6EFE2;--br:#F0A4CC;--bo:#1a1620;--gl:rgba(26,22,32,.62);--ed:rgba(246,239,226,.3)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pb{--ink:#F6EFE2;--br:#F0A4CC;--bo:#1a1620;--gl:rgba(26,22,32,.62);--ed:rgba(246,239,226,.3)}}
 .pb-mem{position:absolute;left:-120px;top:-120px;width:calc(100% + 240px);height:calc(100% + 240px);z-index:0;pointer-events:none}
 .pb-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
-.pb-col{position:relative;z-index:2;width:min(600px,100%);display:flex;flex-direction:column;gap:14px}
+.pb-col{position:relative;z-index:2;width:min(540px,100%);display:flex;flex-direction:column;gap:14px}
 .pb-in{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px var(--ed),0 0 0 calc(max(var(--line,1) - 1,0)*1.4px) color-mix(in srgb,var(--pkd) 75%,transparent),0 14px 40px -22px #0007;transition:background .9s,box-shadow .9s,color .7s,-webkit-backdrop-filter .9s,backdrop-filter .9s}
 .pb[data-bonded] .pb-in{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);transition-delay:.95s}
 .pb[data-bonded] .pb-field{color:var(--ink)}
@@ -1568,12 +1568,12 @@ return function(host,onSubmit,first){
     const Wd=stage.offsetWidth,Hd=stage.offsetHeight,f=rel(form),t=rel(th),cx=f.l+f.w/2,cy=f.t+f.h/2,hw=f.w/2+10,hh=f.h/2+6,k=clamp(hw/290,.62,1.8);
     const pl=Math.min(f.l,t.l)-12,pr=Math.max(f.l+f.w,t.l+t.w)+12,pt=Math.min(t.t,f.t)-8,pbm=f.t+f.h+8,Pn={left:pl,right:pr,top:pt,bottom:pbm,cx:(pl+pr)/2,cy:(pt+pbm)/2,hw:(pr-pl)/2,hh:(pbm-pt)/2};
     const inset=Math.min(90,Hd*.1),b={x0:Math.max(40*k,70),y0:inset,x1:Wd-Math.max(40*k,70),y1:Hd-inset},pc=(x,y)=>({x:clamp(x,b.x0,b.x1),y:clamp(y,b.y0,b.y1)});
-    const endL={x:cx-hw+hh*.3,y:cy},endR={x:cx+hw-hh*.3,y:cy},roomy=pl>=300*k;
+    const endL={x:cx-hw+hh*.3,y:cy},endR={x:cx+hw-hh*.3,y:cy},roomy=pl>=185*k;
     // enam slot di kiri/kanan kolom chat, tersebar dengan sampel berbenih supaya selalu sama
     let seed=11;const rnd=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
-    const lw=150*k,gap=roomy?Math.min(190*k,pl-(lw+58*k)):0,step=Math.min(74*k,(Hd-120*k)/6);
-    // dua kolom lurus di kiri & kanan kolom chat: x sama persis, jarak antar baris sama, ditumpuk dari tengah ke atas dan bawah
-    const sl=Array.from({length:NS},(_,i)=>{const sd=i%2,row=i>>1;return{x:roomy?(sd?Pn.right+gap:Pn.left-gap):(sd?Math.min(Wd-30,Pn.right+44):Math.max(30,Pn.left-44)),y:clamp(Pn.cy+(row-3)*step,40,Hd-40)}});
+    const lw=128*k,step=Math.min(92*k,(Hd-120*k)/6);
+    const room=roomy?Math.max(0,Math.min(300*k,pl-(lw+45*k))):0,gMin=room*.15,gDepth=room*.85,jit=[0,9,-7,10,-9,7,0];
+    const sl=Array.from({length:NS},(_,i)=>{const sd=i%2,row=i>>1,t=(row-3)/2.6,bulge=Math.max(0,1-t*t),off=roomy?gMin+gDepth*bulge+jit[row]*k*(sd?-1:1):0;return{x:roomy?(sd?Pn.right+off:Pn.left-off):(sd?Math.min(Wd-30,Pn.right+44):Math.max(30,Pn.left-44)),y:clamp(Pn.cy+(row-3)*step,40,Hd-40)}});
     const rims=sl.map(p=>p.x<Pn.left||p.x>Pn.right?{x:p.x<Pn.left?Pn.left+6:Pn.right-6,y:clamp(p.y,Pn.top+24*k,Pn.bottom-24*k)}:{x:clamp(p.x,Pn.left+24*k,Pn.right-24*k),y:p.y<Pn.cy?Pn.top+6:Pn.bottom-6});
     return{W:Wd,H:Hd,k,field:{cx,cy,hw,hh},panel:Pn,endL,endR,bounds:b,roomy,slots:sl,rims,holds:[{x:Pn.left-(roomy?18*k:-4),y:Pn.top+78*k},{x:Pn.right+(roomy?18*k:-4),y:Pn.top+78*k},{x:Pn.left-(roomy?18*k:-4),y:Pn.top+150*k},{x:Pn.right+(roomy?18*k:-4),y:Pn.top+150*k}],
       docks:[endL,endR,{x:cx-hw*.35,y:cy-hh+3},{x:cx+hw*.3,y:cy-hh+3},{x:cx-hw*.05,y:cy+hh-3},{x:cx+hw*.5,y:cy+hh-3}],
