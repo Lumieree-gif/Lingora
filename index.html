@@ -519,10 +519,10 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 .pb-work b{font-weight:700;box-shadow:inset 0 -1.5px 0 color-mix(in srgb,var(--t) 70%,transparent)}
 .pb-rg{position:relative;flex:none;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--t) 72%,transparent);transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.5,1)}.pb-work li.on .pb-rg{transform:scale(1)}
 .pb-rg::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--t);opacity:0}.pb-work li.on .pb-rg::after{animation:pb-rip .9s ease-out}
-.pb-in{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:min(540px,100%);align-self:center;height:52px;padding:0 7px 0 18px;border-radius:999px;background:var(--gl);box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px var(--ed),0 14px 40px -22px #0007;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .35s}
-.pb-in:focus-within{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px color-mix(in srgb,var(--br) 55%,transparent),0 14px 40px -22px #0007}
+.pb-in{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:min(540px,100%);align-self:center;height:52px;padding:0 7px 0 18px;border-radius:999px;background:var(--fg);box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px var(--fe),var(--fgl),0 14px 40px -22px #0007;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow .35s}
+.pb-in:focus-within{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px color-mix(in srgb,var(--br) 75%,transparent),var(--fgl),0 14px 40px -22px #0007}
 .pb-pre{font:300 22px var(--f-sans);opacity:.55}
-.pb-field{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--tx);font:16px var(--f-sans);caret-color:var(--br)}.pb-field::placeholder{color:color-mix(in srgb,var(--tx) 50%,transparent)}
+.pb-field{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--tx);font:16px var(--f-sans);caret-color:var(--br)}.pb-field::placeholder{color:var(--ph)}
 .pb-send{position:relative;flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;color:var(--tx);cursor:pointer;transition:background .35s,color .35s,transform .25s}
 .pb-send svg{width:16px;height:16px;transition:opacity .28s,transform .28s}
 .pb-in[data-has] .pb-send,.pb[data-state=think] .pb-send{background:var(--br);color:var(--bo)}.pb-in[data-has] .pb-send:hover{transform:translateX(2px)}
@@ -531,9 +531,9 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 .pb-cap{position:relative;z-index:2;min-height:92px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .pb-chips{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 7px;min-height:34px;margin-top:4px;transition:opacity .3s}.pb[data-state=think] .pb-chips{opacity:0;pointer-events:none}
 .pb-lab{margin-right:4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.pb-chip{position:relative;height:30px;padding:0 11px;border:0;border-radius:999px;background:var(--gl);box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px var(--ed);color:var(--tx);font:500 11.5px var(--f-sans);cursor:pointer;animation:pb-chipin .5s both,pb-float 5.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s + .25s),calc(var(--i)*-1.9s);transition:box-shadow .25s}
+.pb-chip{position:relative;height:30px;padding:0 11px;border:0;border-radius:999px;background:var(--fg);box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px var(--fe);color:var(--tx);font:500 11.5px var(--f-sans);cursor:pointer;animation:pb-chipin .5s both,pb-float 5.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s + .25s),calc(var(--i)*-1.9s);transition:box-shadow .25s}
 .pb-chip:hover{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px color-mix(in srgb,var(--br) 55%,transparent)}.pb-chip:focus-visible{outline:2px solid var(--br);outline-offset:3px}
-.pb-t{position:absolute;left:-1px;bottom:-5px;width:14px;height:12px}.pb-t b{position:absolute;border-radius:50%;background:var(--gl);box-shadow:0 0 0 1px var(--ed)}.pb-t b:first-child{left:5px;bottom:5px;width:7px;height:7px}.pb-t b:last-child{left:0;bottom:0;width:4px;height:4px}
+.pb-t{position:absolute;left:-1px;bottom:-5px;width:14px;height:12px}.pb-t b{position:absolute;border-radius:50%;background:var(--fg);box-shadow:0 0 0 1px var(--fe)}.pb-t b:first-child{left:5px;bottom:5px;width:7px;height:7px}.pb-t b:last-child{left:0;bottom:0;width:4px;height:4px}
 .pb-cue{margin:0;font-size:13px;line-height:1.5;color:var(--mu)}
 .pb-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @keyframes pb-blob{0%,100%{border-radius:46% 54% 52% 48%/56% 44% 56% 44%}33%{border-radius:58% 42% 45% 55%/42% 60% 40% 58%}66%{border-radius:44% 56% 60% 40%/54% 44% 56% 46%}}
@@ -543,13 +543,13 @@ body.ct-on #smooth-wrapper{visibility:hidden}
 @keyframes pb-stop{0%,100%{scale:1;opacity:.85}50%{scale:1.18;opacity:1}}
 @keyframes pb-chipin{from{opacity:0}}@keyframes pb-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
 /* ===== Prompt Bond: panggung membran ===== */
-.pb{--pw:min(1200px,calc(100vw - 48px),calc(100% + 600px));width:var(--pw);margin-left:calc((100% - var(--pw))/2);box-sizing:border-box;--ink:#1a1620;--pk:#F0A4CC;--ol:#A8BC75;--bl:#95BAE8;--ye:#F1D369;--pkd:#d693b7;--old:#96a86a;--bld:#86a6cf;--yed:#d6bc60;--br:#9C3E6E;--bo:#fff;--gl:rgba(251,244,230,.78);--ed:rgba(20,41,90,.16);position:relative;display:flex;align-items:center;justify-content:center;min-height:700px;padding:116px 0 18px;isolation:isolate;color:var(--tx)}
-:root[data-theme=dark] .pb{--ink:#F6EFE2;--br:#F0A4CC;--bo:#1a1620;--gl:rgba(26,22,32,.62);--ed:rgba(246,239,226,.3)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pb{--ink:#F6EFE2;--br:#F0A4CC;--bo:#1a1620;--gl:rgba(26,22,32,.62);--ed:rgba(246,239,226,.3)}}
+.pb{--pw:min(1200px,calc(100vw - 48px),calc(100% + 600px));width:var(--pw);margin-left:calc((100% - var(--pw))/2);box-sizing:border-box;--ink:#1a1620;--pk:#F0A4CC;--ol:#A8BC75;--bl:#95BAE8;--ye:#F1D369;--pkd:#d693b7;--old:#96a86a;--bld:#86a6cf;--yed:#d6bc60;--br:#9C3E6E;--bo:#fff;--gl:rgba(251,244,230,.78);--ed:rgba(20,41,90,.16);--fg:var(--gl);--fe:var(--ed);--fgl:0 0 0 0 transparent;--ph:color-mix(in srgb,var(--tx) 50%,transparent);position:relative;display:flex;align-items:center;justify-content:center;min-height:700px;padding:116px 0 18px;isolation:isolate;color:var(--tx)}
+:root[data-theme=dark] .pb{--ink:#F6EFE2;--br:#F0A4CC;--bo:#1a1620;--gl:rgba(26,22,32,.62);--ed:rgba(246,239,226,.3);--fg:#F6EFE247;--fe:#F6EFE299;--fgl:0 0 34px -6px #F6EFE240;--ph:#F6EFE2c9;}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pb{--ink:#F6EFE2;--br:#F0A4CC;--bo:#1a1620;--gl:rgba(26,22,32,.62);--ed:rgba(246,239,226,.3);--fg:#F6EFE247;--fe:#F6EFE299;--fgl:0 0 34px -6px #F6EFE240;--ph:#F6EFE2c9;}}
 .pb-mem{position:absolute;left:-120px;top:-120px;width:calc(100% + 240px);height:calc(100% + 240px);z-index:0;pointer-events:none}
 .pb-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
 .pb-col{position:relative;z-index:2;width:min(540px,100%);display:flex;flex-direction:column;gap:14px}
-.pb-in{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px var(--ed),0 0 0 calc(max(var(--line,1) - 1,0)*1.4px) color-mix(in srgb,var(--pkd) 75%,transparent),0 14px 40px -22px #0007;transition:background .9s,box-shadow .9s,color .7s,-webkit-backdrop-filter .9s,backdrop-filter .9s}
+.pb-in{box-shadow:inset 0 1px 0 #ffffff55,0 0 0 1px var(--fe),0 0 0 calc(max(var(--line,1) - 1,0)*1.4px) color-mix(in srgb,var(--pkd) 75%,transparent),var(--fgl),0 14px 40px -22px #0007;transition:background .9s,box-shadow .9s,color .7s,-webkit-backdrop-filter .9s,backdrop-filter .9s}
 .pb[data-bonded] .pb-in{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);transition-delay:.95s}
 .pb[data-bonded] .pb-field{color:var(--ink)}
 .pb-work{color:var(--ink)}
@@ -1233,46 +1233,306 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec2 vUv;
 uniform vec2 u_resolution;uniform float u_time;uniform float u_grain;uniform float u_glow;
 uniform vec3 u_colors[4];uniform vec3 u_bg;uniform vec3 u_edge;
-vec3 permute(vec3 x){return mod(((x*34.0)+1.0)*x,289.0);}
-float snoise(vec2 v){
-  const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);
-  vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);
-  vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);
-  vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod(i,289.0);
-  vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
-  vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);
-  m=m*m;m=m*m;
-  vec3 x=2.0*fract(p*C.www)-1.0;vec3 h=abs(x)-0.5;vec3 ox=floor(x+0.5);vec3 a0=x-ox;
-  m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
-  vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;
-  return 130.0*dot(m,g);
-}
 void main(){
-  vec2 uv=vUv;float ratio=u_resolution.x/u_resolution.y;
-  vec2 p=uv-0.5;p.x*=ratio;
-  float t=u_time*0.1;
-  float n1=snoise(p*0.4+vec2(t*0.2,-t*0.3));
-  float n2=snoise(p*0.55+vec2(-t*0.15,t*0.25)+n1*0.25);
-  float n3=snoise(p*0.75+vec2(t*0.1,-t*0.2)+n2*0.2);
-  vec3 col=u_bg;
-  float dist=length(p)*1.5;
-  float vignette=1.0-smoothstep(0.3,1.2,dist);
-  col=mix(col,u_colors[0],smoothstep(-0.2,0.5,n1)*0.85);
-  col=mix(col,u_colors[1],smoothstep(-0.1,0.6,n2)*0.7);
-  col=mix(col,u_colors[2],smoothstep(-0.3,0.4,n3)*0.6);
-  col=mix(col,u_colors[3],smoothstep(0.0,0.7,n1*n2)*0.5);
-  col+=u_colors[1]*(smoothstep(0.8,0.0,dist)*u_glow);
-  col=mix(u_edge,col,mix(0.45,1.0,vignette));
-  float grain=fract(sin(dot(uv,vec2(12.9898,78.233)))*43758.5453);
-  col+=(grain-0.5)*u_grain*0.1;
+  /* gelombang air lembut ala ShaderGradient "waterPlane" (Prompt Bond): hanya beberapa sin per piksel, tanpa noise */
+  vec2 uv=gl_FragCoord.xy/u_resolution;
+  vec2 p=(uv-0.5)*vec2(u_resolution.x/u_resolution.y,1.0);
+  float T=u_time*0.16;
+  vec2 q=p*1.5;
+  q+=0.34*vec2(sin(q.y*2.1+T*1.3),cos(q.x*1.8-T));
+  q+=0.18*vec2(sin(q.y*3.7-T*0.8+1.7),cos(q.x*3.1+T*0.9));
+  float f=sin(q.x*1.7+q.y*0.9+T*0.6)*0.5+0.5;
+  float g=sin(q.y*2.0-q.x*1.2-T*0.5+2.0)*0.5+0.5;
+  vec3 col=mix(u_bg,u_colors[0],smoothstep(0.05,0.85,f));
+  col=mix(col,u_colors[1],smoothstep(0.42,1.05,f*(0.55+g*0.7))*0.62);
+  col+=u_colors[3]*pow(1.0-abs(sin(q.x*1.7+q.y*0.9+T*0.6)),10.0)*0.10;
+  col+=u_colors[1]*u_glow*(1.0-smoothstep(0.0,1.2,length(uv-vec2(0.85,0.8))));
+  col=mix(u_edge,col,clamp(1.0-length(p)*0.32,0.0,1.0));
+  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-0.5)*u_grain*0.1;
   gl_FragColor=vec4(col,1.0);
 }`;
+const GL_FS_WAVES=`// "Waves" — made with the 21st.dev Shader Builder
+// Packed WebGL1 uniforms (the shader exposes readable u_* aliases as macros):
+//   u_colors[8] (first 4 used)
+//   vec3(0.012, 0.110, 0.149)
+//   vec3(0.106, 0.424, 0.659)
+//   vec3(0.353, 0.824, 0.957)
+//   vec3(0.918, 0.976, 1.000)
+//   u_scene = vec4(canvas width, canvas height, seconds * -0.73, 4.0)
+//   u_shape = vec4(2.00, 0.54, 0.47, 0.04)
+//   u_surface = vec4(1.54, 1.16, 0.00, 1.00)
+//   u_finish = vec4(0.00, 0.21, 0.002, 0.10)
+//   u_transform = vec4(4012.0, 5.65, 0.12, 0.0)
+//   u_space = vec4(0.11, -0.19, pointer x, pointer y)
+//   u_cursor = vec4(presence, 2.0, 0.65, 0.46)
+
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+
+uniform vec3 u_colors[8];
+// Seven packed vectors + eight colour vectors = 15 fragment uniform vectors,
+// one below WebGL1's guaranteed minimum. Macros preserve the public u_* API.
+uniform vec4 u_scene;      // resolution.xy, time, colour count
+uniform vec4 u_shape;      // scale, intensity, paramA, warp
+uniform vec4 u_surface;    // detail, contrast, brightness, saturation
+uniform vec4 u_finish;     // hue, vignette, blur, grain
+uniform vec4 u_transform;  // seed, rotation, drift, OKLab toggle
+uniform vec4 u_space;      // offset.xy, pointer.xy
+uniform vec4 u_cursor;
+
+#define u_resolution u_scene.xy
+#define u_time u_scene.z
+#define u_colorCount u_scene.w
+#define u_scale u_shape.x
+#define u_intensity u_shape.y
+#define u_paramA u_shape.z
+#define u_warp u_shape.w
+#define u_detail u_surface.x
+#define u_contrast u_surface.y
+#define u_brightness u_surface.z
+#define u_saturation u_surface.w
+#define u_hue u_finish.x
+#define u_vignette u_finish.y
+#define u_blur u_finish.z
+#define u_grain u_finish.w
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+#define u_seed u_transform.x
+#else
+// Keep hash inputs inside mediump's guaranteed ±2^14 range.
+#define u_seed mod(u_transform.x, 31.0)
+#endif
+#define u_rotate u_transform.y
+#define u_drift u_transform.z
+#define u_oklab u_transform.w
+#define u_offset u_space.xy
+#define u_mouse u_space.zw
+#define u_cursorPresence u_cursor.x
+#define u_cursorEffect u_cursor.y
+#define u_cursorStrength u_cursor.z
+#define u_cursorRadius u_cursor.w
+
+float hash21(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+// Even, un-structured white noise for film grain (Dave Hoskins hash12). The
+// multiply hash above is fine for value noise but shows a faint axis-aligned
+// mesh at integer fragment coords, which reads as a net over flat areas.
+float grainHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
+vec2 hash22(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  float n = sin(dot(p, vec2(41.0, 289.0)));
+  return fract(vec2(15731.743, 7892.321) * n);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+    u.y);
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = p * 2.03 + vec2(17.0, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+// --- OKLab colour mixing (perceptual), gated by u_oklab -----------------------
+vec3 srgbToLinear(vec3 c) {
+  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)),
+    step(0.04045, c));
+}
+vec3 linearToSrgb(vec3 c) {
+  // max() guards the sRGB branch: out-of-gamut OKLab interpolations can send a
+  // channel negative, and pow(negative, …) is NaN which mix()/step() would
+  // then propagate. The linear branch clips such channels to 0 downstream.
+  return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
+    step(0.0031308, c));
+}
+vec3 linToOklab(vec3 c) {
+  float l = 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b;
+  float m = 0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b;
+  float s = 0.0883024619 * c.r + 0.2817188376 * c.g + 0.6299787005 * c.b;
+  l = pow(max(l, 0.0), 1.0 / 3.0);
+  m = pow(max(m, 0.0), 1.0 / 3.0);
+  s = pow(max(s, 0.0), 1.0 / 3.0);
+  return vec3(
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s);
+}
+vec3 oklabToLin(vec3 c) {
+  float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+  float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+  float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+  l = l * l * l; m = m * m * m; s = s * s * s;
+  return vec3(
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
+}
+vec3 mixColour(vec3 a, vec3 b, float t) {
+  if (u_oklab > 0.5) {
+    vec3 la = linToOklab(srgbToLinear(a));
+    vec3 lb = linToOklab(srgbToLinear(b));
+    return clamp(linearToSrgb(oklabToLin(mix(la, lb, t))), 0.0, 1.0);
+  }
+  return mix(a, b, t);
+}
+
+// Mix through the recipe colours; x is clamped to 0..1. WebGL1 forbids
+// dynamic uniform indexing in fragment shaders, hence the constant loop.
+vec3 palette(float x) {
+  float n = max(u_colorCount - 1.0, 1.0);
+  float f = clamp(x, 0.0, 1.0) * n;
+  vec3 col = u_colors[0];
+  for (int i = 0; i < 7; i++) {
+    if (float(i) < n)
+      col = mixColour(col, u_colors[i + 1],
+        smoothstep(0.0, 1.0, clamp(f - float(i), 0.0, 1.0)));
+  }
+  return col;
+}
+
+vec3 hueRotate(vec3 col, float a) {
+  const mat3 toYIQ = mat3(0.299, 0.596, 0.211,
+                          0.587, -0.274, -0.523,
+                          0.114, -0.322, 0.312);
+  const mat3 toRGB = mat3(1.0, 1.0, 1.0,
+                          0.956, -0.272, -1.106,
+                          0.621, -0.647, 1.703);
+  vec3 yiq = toYIQ * col;
+  float ca = cos(a), sa = sin(a);
+  yiq = vec3(yiq.x, yiq.y * ca - yiq.z * sa, yiq.y * sa + yiq.z * ca);
+  return toRGB * yiq;
+}
+
+vec3 shade(vec2 uv, vec2 p, float t) {
+  float y = uv.y
+    + sin(uv.x * (3.0 + u_intensity * 9.0) + t * 0.8) * 0.08
+    + (fbm(p * 2.0 + t * 0.1) - 0.5) * u_intensity * 0.6;
+  return palette(y);
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+  vec2 screenUv = uv;
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy)
+    / min(u_resolution.x, u_resolution.y);
+  float cursorMask = 0.0;
+
+  // Cursor modes 1–3 are local distortions. Push shifts the same screen-space
+  // coordinates before field transforms, so Zoom/Rotate don't change its feel.
+  if (u_cursorPresence > 0.001) {
+    // u_mouse is normalized to -1..1 in canvas space. Convert it to the same
+    // aspect-corrected screen space as p so effects stay under the cursor.
+    vec2 cursor = (0.5 * u_mouse * u_resolution.xy)
+      / min(u_resolution.x, u_resolution.y);
+    vec2 cursorDelta = p - cursor;
+    if (u_cursorEffect < 0.5) {
+      p += cursor * u_cursorPresence * u_cursorStrength * 0.55;
+    } else {
+      float cursorDistance = length(cursorDelta);
+      vec2 cursorDirection = cursorDelta / max(cursorDistance, 0.0001);
+      cursorMask = u_cursorPresence
+        * (1.0 - smoothstep(0.0, u_cursorRadius, cursorDistance));
+      if (u_cursorEffect < 1.5) {
+        p -= cursorDirection * cursorMask * u_cursorStrength * 0.24;
+      } else if (u_cursorEffect < 2.5) {
+        float cursorAngle = cursorMask * u_cursorStrength * 2.2;
+        float cc = cos(cursorAngle), cs = sin(cursorAngle);
+        p = cursor + mat2(cc, -cs, cs, cc) * cursorDelta;
+      } else if (u_cursorEffect < 3.5) {
+        float ripple = sin(
+          cursorDistance / max(u_cursorRadius, 0.001) * 18.0 - u_time * 5.0);
+        p -= cursorDirection * ripple * cursorMask * u_cursorStrength * 0.07;
+      }
+    }
+  }
+
+  // Keep presets that read uv (rather than p) in the same warped space.
+  uv = p * min(u_resolution.x, u_resolution.y) / u_resolution.xy + 0.5;
+  p *= u_scale;
+  // Field transform: rotate, pan, pointer push, slow drift.
+  if (abs(u_rotate) > 0.0001) {
+    float cr = cos(u_rotate), sr = sin(u_rotate);
+    p = mat2(cr, -sr, sr, cr) * p;
+  }
+  p += u_offset;
+  if (u_drift > 0.0001)
+    p += u_drift * vec2(sin(u_time * 0.31), cos(u_time * 0.23));
+  // Organic domain warp.
+  if (u_warp > 0.0) {
+    p += u_warp * (vec2(
+      fbm(p * u_detail + u_seed),
+      fbm(p * u_detail + vec2(5.2, 1.3))) - 0.5);
+  }
+  // Shade, with an optional soft 5-tap blur.
+  vec3 col;
+  if (u_blur > 0.0) {
+    float e = u_blur;
+    float pe = e * u_scale;
+    vec2 uvE = vec2(e) * min(u_resolution.x, u_resolution.y) / u_resolution.xy;
+    col  = shade(uv, p, u_time) * 0.36;
+    col += shade(uv + vec2(uvE.x, 0.0), p + vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv - vec2(uvE.x, 0.0), p - vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv + vec2(0.0, uvE.y), p + vec2(0.0, pe), u_time) * 0.16;
+    col += shade(uv - vec2(0.0, uvE.y), p - vec2(0.0, pe), u_time) * 0.16;
+  } else {
+    col = shade(uv, p, u_time);
+  }
+  // Post: contrast, saturation, hue, brightness, vignette, grain.
+  if (abs(u_contrast - 1.0) > 0.0001)
+    col = (col - 0.5) * u_contrast + 0.5;
+  if (abs(u_saturation - 1.0) > 0.0001) {
+    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(vec3(luma), col, u_saturation);
+  }
+  if (abs(u_hue) > 0.0001)
+    col = hueRotate(col, u_hue);
+  if (abs(u_brightness) > 0.0001)
+    col += u_brightness;
+  if (u_vignette > 0.0001) {
+    float vd = length(screenUv - 0.5) * 1.41421356;
+    col *= 1.0 - u_vignette * smoothstep(0.35, 1.0, vd);
+  }
+  if (u_cursorPresence > 0.001 && u_cursorEffect > 3.5)
+    col += (vec3(0.18) + col * 0.12) * cursorMask * u_cursorStrength;
+  if (u_grain > 0.0001)
+    col += (grainHash(
+      gl_FragCoord.xy + vec2(u_seed * 17.0, u_seed * 31.0)) - 0.5) * u_grain;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
 const GL_PAL={
   light:{c:["#e9defc","#f9dcea","#dbe4fb","#fdebd0"],bg:"#fdf5e5",edge:"#f9eedb",glow:.05,grain:.12},
-  dark:{c:["#5b21b6","#86198f","#312e81","#0b1431"],bg:"#04050d",edge:"#02030a",glow:.22,grain:.18}
+  dark:{c:["#4a4364","#8E80BC","#2b2836","#b3a7dc"],bg:"#2b2836",edge:"#1f1d29",glow:.1,grain:.1}
 };
 function initGL(){
   const d=document.documentElement,SPEED=1.5,STEP=1000/30;
@@ -1282,21 +1542,30 @@ function initGL(){
     gl=cv.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"low-power",preserveDrawingBuffer:false});
     if(!gl)return false;
     const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
-    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,GL_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,GL_FS));gl.linkProgram(pr);
-    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error("link");
+    const mk=fs=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,GL_VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,"position");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link");return p};
+    const pr=mk(GL_FS);let pW=null;try{pW=mk(GL_FS_WAVES)}catch(e){pW=null} /* Waves gagal compile? mode light jatuh ke shader lama */
+    var pD=pr,pL=pW,W=null;
     gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); /* 1 segitiga penuh layar */
-    const pos=gl.getAttribLocation(pr,"position");gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     var uRes=gl.getUniformLocation(pr,"u_resolution"),uTime=gl.getUniformLocation(pr,"u_time"),uGrain=gl.getUniformLocation(pr,"u_grain"),uGlow=gl.getUniformLocation(pr,"u_glow"),uCol=gl.getUniformLocation(pr,"u_colors"),uBg=gl.getUniformLocation(pr,"u_bg"),uEdge=gl.getUniformLocation(pr,"u_edge");
+    if(pL){const U=n=>gl.getUniformLocation(pL,n);W={sc:U("u_scene")};gl.useProgram(pL);
+      gl.uniform3fv(U("u_colors"),new Float32Array([.012,.110,.149,.106,.424,.659,.353,.824,.957,.918,.976,1,0,0,0,0,0,0,0,0,0,0,0,0]));
+      gl.uniform4f(U("u_shape"),2,.54,.47,.04);gl.uniform4f(U("u_surface"),1.54,1.16,0,1);gl.uniform4f(U("u_finish"),0,.21,.002,.10);
+      gl.uniform4f(U("u_transform"),4012,5.65,.12,0);gl.uniform4f(U("u_space"),.11,-.19,0,0);gl.uniform4f(U("u_cursor"),0,2,.65,.46);
+      gl.useProgram(pD)}
   }catch(e){return false}
   const DK=matchMedia("(prefers-color-scheme:dark)"),RM=matchMedia("(prefers-reduced-motion:reduce)");
   const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-  const cur=new Float32Array(18),tgt=new Float32Array(18);let moving=false,tt=0,raf=0,last=0,lw=0,lh=0,rt;
+  const cur=new Float32Array(18),tgt=new Float32Array(18);let lm=0,tw=0,moving=false,tt=0,raf=0,last=0,lw=0,lh=0,rt;
   const t0=performance.now();
-  const draw=()=>{gl.uniform1f(uTime,tt);gl.drawArrays(gl.TRIANGLES,0,3)};
+  const draw=()=>{if(lm)gl.uniform4f(W.sc,cv.width,cv.height,tw,4);else gl.uniform1f(uTime,tt);gl.drawArrays(gl.TRIANGLES,0,3)};
   const up=()=>{gl.uniform3fv(uCol,cur.subarray(0,12));gl.uniform3fv(uBg,cur.subarray(12,15));gl.uniform3fv(uEdge,cur.subarray(15,18))};
   const setPal=snap=>{
+    const m=(!(d.dataset.theme?d.dataset.theme==="dark":DK.matches)&&pL)?1:0; /* light = Waves, dark = shader lama */
+    if(m!==lm){lm=m;snap=true;moving=false;gl.useProgram(lm?pL:pD);size()}
+    if(lm){draw();return}
     const P=GL_PAL[(d.dataset.theme?d.dataset.theme==="dark":DK.matches)?"dark":"light"];
     P.c.concat([P.bg,P.edge]).forEach((h,i)=>tgt.set(hx(h),i*3));
     gl.uniform1f(uGlow,P.glow);gl.uniform1f(uGrain,P.grain);
@@ -1305,11 +1574,11 @@ function initGL(){
   };
   const mix=()=>{if(!moving)return;let m=0;for(let i=0;i<18;i++){const v=tgt[i]-cur[i];if(Math.abs(v)>.002){cur[i]+=v*.12;m=1}else cur[i]=tgt[i]}moving=!!m;up()};
   const size=()=>{ /* render setengah resolusi: gradien lembut, hemat GPU */
-    const w=innerWidth,h=innerHeight,s=Math.min(.5,Math.sqrt(420000/(w*h)));
+    const w=innerWidth,h=innerHeight,s=lm?Math.min(.7,Math.sqrt(460000/(w*h))):Math.min(.6,Math.sqrt(500000/(w*h)));
     cv.width=Math.max(2,Math.round(w*s));cv.height=Math.max(2,Math.round(h*s));
-    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uRes,cv.width,cv.height);lw=w;lh=h;draw();
+    gl.viewport(0,0,cv.width,cv.height);if(!lm)gl.uniform2f(uRes,cv.width,cv.height);lw=w;lh=h;draw();
   };
-  const frame=now=>{raf=requestAnimationFrame(frame);if(now-last<STEP-2)return;last=now;mix();tt=(now-t0)*.001*SPEED;draw()}; /* 30 fps */
+  const frame=now=>{raf=requestAnimationFrame(frame);if(now-last<STEP-2)return;last=now;mix();tt=(now-t0)*.001*SPEED;tw=(now-t0)*-.00073;draw()}; /* 30 fps */
   let held=false;const start=()=>{if(!raf&&!held&&!RM.matches)raf=requestAnimationFrame(frame)};
   const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};window.GLP=h=>{held=h;h?stop():start()};
   document.body.prepend(cv);d.classList.add("glok");
