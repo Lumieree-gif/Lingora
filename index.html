@@ -1640,8 +1640,46 @@ void main() {
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
 `;
+/* Cloudscape (21st.dev) — background mode light: awan fbm lembut, hanya 1 pass; dirender 30 fps di resolusi rendah */
+const GL_FS_CLOUD=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 u_resolution;uniform float u_time;
+uniform vec3 u_colorBottom;uniform vec3 u_colorMid;uniform vec3 u_colorTop;uniform float u_speed;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
+float noise(vec2 p){
+  vec2 i=floor(p);vec2 f=fract(p);
+  float a=hash(i);float b=hash(i+vec2(1.0,0.0));float c=hash(i+vec2(0.0,1.0));float d=hash(i+vec2(1.0,1.0));
+  vec2 u=f*f*(3.0-2.0*f);
+  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;
+}
+float fbm(vec2 p,float t){
+  float v=0.0;float a=0.5;float fi=0.0;
+  mat2 rot=mat2(0.86,0.51,-0.51,0.86);
+  for(int i=0;i<6;i++){
+    vec2 morph=vec2(sin(t*0.5+fi),cos(t*0.3-fi))*0.05;
+    v+=a*noise(p+morph);
+    p=rot*p*2.0;a*=0.5;fi+=1.0;
+  }
+  return v;
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_resolution;
+  float t=u_time*u_speed;
+  vec2 aspect=vec2(u_resolution.x/max(u_resolution.y,1.0),1.0);
+  vec2 p=(uv-0.5)*aspect;
+  vec2 wind=vec2(t*0.1,t*0.02);
+  float pattern=fbm(p*2.2-wind,t);
+  float bandLow=smoothstep(0.3,0.65,pattern);
+  float bandHigh=smoothstep(0.7,0.95,pattern);
+  vec3 color=mix(u_colorBottom,u_colorMid,bandLow);
+  color=mix(color,u_colorTop,bandHigh);
+  gl_FragColor=vec4(color,1.0);
+}`;
 const GL_PAL={
-  light:{c:["#ffffff","#f1eef9","#ffffff","#e8e3f4"],bg:"#ffffff",edge:"#f7f5fc",glow:.04,grain:0},
+  light:{c:["#ffffff","#f1eef9","#ffffff","#e8e3f4"],bg:"#ffffff",edge:"#f7f5fc",glow:.04,grain:0,cb:"#87ceeb",cm:"#f8f8f8",ct:"#ffffff"},
   dark:{c:["#4a4364","#8E80BC","#2b2836","#b3a7dc"],bg:"#2b2836",edge:"#1f1d29",glow:.1,grain:.1}
 };
 function initGL(){
@@ -1653,7 +1691,7 @@ function initGL(){
     if(!gl)return false;
     const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
     const mk=fs=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,GL_VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,"position");gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link");return p};
-    const pr=mk(GL_FS);let pW=null;try{pW=mk(GL_FS_WAVES)}catch(e){pW=null} /* Waves gagal compile? mode light jatuh ke shader lama */
+    const pr=mk(GL_FS);let pW=null;try{pW=mk(GL_FS_WAVES)}catch(e){pW=null}var pC=null;try{pC=mk(GL_FS_CLOUD)}catch(e){pC=null} /* Cloudscape gagal compile? light jatuh ke gradien putih lama */
     var pD=pr,pL=pW,W=null;
     gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
@@ -1665,16 +1703,18 @@ function initGL(){
       gl.uniform4f(U("u_shape"),2,.54,.47,.04);gl.uniform4f(U("u_surface"),1.54,1.16,0,1);gl.uniform4f(U("u_finish"),0,.21,.002,.10);
       gl.uniform4f(U("u_transform"),4012,5.65,.12,0);gl.uniform4f(U("u_space"),.11,-.19,0,0);gl.uniform4f(U("u_cursor"),0,2,.65,.46);
       gl.useProgram(pD)}
+    var C=null;if(pC){const U=n=>gl.getUniformLocation(pC,n);C={r:U("u_resolution"),t:U("u_time"),b:U("u_colorBottom"),m:U("u_colorMid"),p:U("u_colorTop")};gl.useProgram(pC);gl.uniform1f(U("u_speed"),1);gl.useProgram(pD)}
   }catch(e){return false}
   const DK=matchMedia("(prefers-color-scheme:dark)"),RM=matchMedia("(prefers-reduced-motion:reduce)");
   const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
   const cur=new Float32Array(18),tgt=new Float32Array(18);let lm=0,tw=0,moving=false,tt=0,raf=0,last=0,lw=0,lh=0,rt;
   const t0=performance.now();
-  const draw=()=>{if(lm)gl.uniform4f(W.sc,cv.width,cv.height,tw,4);else gl.uniform1f(uTime,tt);gl.drawArrays(gl.TRIANGLES,0,3)};
+  const draw=()=>{if(lm===2)gl.uniform1f(C.t,tt/SPEED);else if(lm)gl.uniform4f(W.sc,cv.width,cv.height,tw,4);else gl.uniform1f(uTime,tt);gl.drawArrays(gl.TRIANGLES,0,3)};
   const up=()=>{gl.uniform3fv(uCol,cur.subarray(0,12));gl.uniform3fv(uBg,cur.subarray(12,15));gl.uniform3fv(uEdge,cur.subarray(15,18))};
   const setPal=snap=>{
-    const m=0; /* light & dark memakai shader gelombang yang sama (light = putih, tanpa grain) */
-    if(m!==lm){lm=m;snap=true;moving=false;gl.useProgram(lm?pL:pD);size()}
+    const dk0=d.dataset.theme?d.dataset.theme==="dark":DK.matches,m=(!dk0&&C)?2:0; /* light = Cloudscape, dark = gelombang ungu */
+    if(m!==lm){lm=m;snap=true;moving=false;gl.useProgram(lm===2?pC:lm?pL:pD);size()}
+    if(lm===2){const L=GL_PAL.light;gl.uniform3fv(C.b,hx(L.cb));gl.uniform3fv(C.m,hx(L.cm));gl.uniform3fv(C.p,hx(L.ct));draw();return}
     if(lm){draw();return}
     const P=GL_PAL[(d.dataset.theme?d.dataset.theme==="dark":DK.matches)?"dark":"light"];
     P.c.concat([P.bg,P.edge]).forEach((h,i)=>tgt.set(hx(h),i*3));
@@ -1684,9 +1724,9 @@ function initGL(){
   };
   const mix=()=>{if(!moving)return;let m=0;for(let i=0;i<18;i++){const v=tgt[i]-cur[i];if(Math.abs(v)>.002){cur[i]+=v*.12;m=1}else cur[i]=tgt[i]}moving=!!m;up()};
   const size=()=>{ /* render setengah resolusi: gradien lembut, hemat GPU */
-    const w=innerWidth,h=innerHeight,s=lm?Math.min(.7,Math.sqrt(460000/(w*h))):Math.min(.6,Math.sqrt(500000/(w*h)));
+    const w=innerWidth,h=innerHeight,s=lm===1?Math.min(.7,Math.sqrt(460000/(w*h))):Math.min(.6,Math.sqrt(500000/(w*h)));
     cv.width=Math.max(2,Math.round(w*s));cv.height=Math.max(2,Math.round(h*s));
-    gl.viewport(0,0,cv.width,cv.height);if(!lm)gl.uniform2f(uRes,cv.width,cv.height);lw=w;lh=h;draw();
+    gl.viewport(0,0,cv.width,cv.height);if(lm===2)gl.uniform2f(C.r,cv.width,cv.height);else if(!lm)gl.uniform2f(uRes,cv.width,cv.height);lw=w;lh=h;draw();
   };
   const frame=now=>{raf=requestAnimationFrame(frame);if(now-last<STEP-2)return;last=now;mix();tt=(now-t0)*.001*SPEED;tw=(now-t0)*-.00073;draw()}; /* 30 fps */
   let held=false;const start=()=>{if(!raf&&!held&&!RM.matches)raf=requestAnimationFrame(frame)};
@@ -1764,9 +1804,10 @@ function soRender(open){
     d+=open?" V 100 H 0":" V 0 H 0";path.setAttribute("d",d);
   });
 }
-function soTheme(){ /* dark = warna bg gelap web; light = putih */
-  const c=isDarkNow()?GL_PAL.dark.bg:"#ffffff";
-  soEl.querySelectorAll("stop").forEach(t=>t.setAttribute("stop-color",c));
+function soTheme(){ /* dark = warna bg gelap web; light = lapisan depan putih + lapisan biru langit tipis di belakangnya (tepi biru terlihat saat menutup & membuka) */
+  const set=(id,a,b)=>{const t=soEl.querySelectorAll("#"+id+" stop");t[0].setAttribute("stop-color",a);t[1].setAttribute("stop-color",b)};
+  if(isDarkNow()){const c=GL_PAL.dark.bg;set("soG1",c,c);set("soG2",c,c)}
+  else{set("soG1","#ffffff","#f3f9fd");set("soG2","#87ceeb","#bfe6f7")}
 }
 function soHide(){soEl.style.visibility="hidden";soEl.style.pointerEvents="none"}
 function soRun(open,done){
