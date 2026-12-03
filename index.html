@@ -824,8 +824,36 @@ background:radial-gradient(110% 80% at var(--mx,28%) var(--my,0%),rgba(255,255,2
 }
 @media(prefers-reduced-motion:reduce){.wc-stage{animation:none}.wc-img{transition:none}}
 </style>
+<style id="sp-css">
+/* ===== Intro logo Cerise: bunga higanbana tergambar lalu berubah jadi tulisan "Cerise" ===== */
+#splash{--sp-bg:#0a0606;--sp-tx:#cdbf9a;--sp-cr:#d5121f;--sp-hl:#ff6670;--sp-glow:rgba(213,18,31,.5);position:fixed;inset:0;z-index:10000;overflow:hidden;display:grid;place-items:center;cursor:pointer;color:var(--sp-tx);
+  background:radial-gradient(ellipse 60% 55% at 50% 46%,rgba(120,10,16,.3),transparent 72%),var(--sp-bg);animation:spGone .01s linear 14s forwards}
+#splash[data-th="light"]{--sp-bg:#fbf8f4;--sp-tx:#2b1a16;--sp-cr:#c4101c;--sp-hl:#ee5560;--sp-glow:rgba(196,16,28,.28);background:radial-gradient(ellipse 60% 55% at 50% 46%,rgba(196,16,28,.08),transparent 72%),var(--sp-bg)}
+@keyframes spGone{to{visibility:hidden;opacity:0;pointer-events:none}}
+.sp-lily{--W:min(62vmin,440px);position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*1.1);margin:calc(var(--W)*-.59) 0 0 calc(var(--W)*-.5);filter:drop-shadow(0 0 22px var(--sp-glow));pointer-events:none;will-change:transform}
+.sp-svg{display:block;width:100%;height:100%;overflow:visible}
+.sp-svg path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.sp-svg .sp-stem{stroke:var(--sp-cr);stroke-width:4.5;opacity:.9}
+.sp-svg .sp-st{stroke:var(--sp-cr);stroke-width:1.8}
+.sp-svg .sp-pb{stroke:var(--sp-cr);stroke-width:5}
+.sp-svg .sp-ph{stroke:var(--sp-hl);stroke-width:1.2;opacity:.7}
+.sp-svg .sp-bulb{opacity:0;fill:var(--sp-cr);stroke:var(--sp-hl);stroke-width:.8}
+.sp-hc{position:absolute;left:50%;top:53.64%;width:0;height:0}
+.sp-word{position:absolute;left:0;right:0;top:46%;display:flex;justify-content:center;margin-top:-.5em;font:400 clamp(56px,13vw,150px)/1 "Federant","Uncial Antiqua","Cinzel Decorative","Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:.02em;pointer-events:none}
+.sp-ch{display:inline-block;opacity:0;will-change:transform,opacity,filter}
+.sp-tag{position:absolute;left:0;right:0;top:calc(46% + clamp(36px,7.4vw,86px));text-align:center;font:600 clamp(10px,1.2vw,13px)/1 var(--f-sans,"Inter",system-ui,sans-serif);letter-spacing:.42em;text-transform:uppercase;opacity:0;padding-left:.42em;pointer-events:none}
+.sp-skip{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,34px);text-align:center;font:600 10px/1 var(--f-sans,"Inter",system-ui,sans-serif);letter-spacing:.22em;text-transform:uppercase;opacity:0;pointer-events:none}
+</style>
 </head>
 <body>
+<div id="splash" role="img" aria-label="Cerise">
+  <div class="sp-lily"><i class="sp-hc"></i></div>
+  <div class="sp-word" aria-hidden="true"><span class="sp-ch">C</span><span class="sp-ch">e</span><span class="sp-ch">r</span><span class="sp-ch" data-dot>ı</span><span class="sp-ch">s</span><span class="sp-ch">e</span></div>
+  <div class="sp-tag" aria-hidden="true">The English study space</div>
+  <div class="sp-skip" aria-hidden="true">Click to skip</div>
+</div>
+<script>(function(){var e=document.getElementById("splash"),t=null;try{t=localStorage.getItem("qz-th")}catch(x){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";e.dataset.th=t})();</script>
+
 <div id="au" aria-hidden="true"></div><button id="sbt" aria-label="Toggle sidebar" title="Toggle sidebar">☰</button><aside id="sb"></aside><div id="smooth-wrapper"><div id="smooth-content"><main><header id="top"></header><div id="app"></div></main></div></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
@@ -833,6 +861,82 @@ background:radial-gradient(110% 80% at var(--mx,28%) var(--my,0%),rgba(255,255,2
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollSmoother.min.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+<script id="splash-js">
+/* Intro Cerise: window.__splash = Promise yang selesai saat intro hampir habis; init() baru membangun landing setelah itu */
+(function(){
+  var el=document.getElementById("splash");
+  if(!el){window.__splash=Promise.resolve();return}
+  var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!window.gsap||RM){el.remove();window.__splash=Promise.resolve();return}
+  var th=null;try{th=localStorage.getItem("qz-th")}catch(e){}
+  if(!th)th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  el.dataset.th=th;el.style.animation="none";
+  /* kunci scroll selama intro tanpa menyentuh style html (ScrollSmoother punya sendiri) */
+  ["wheel","touchmove"].forEach(function(t){el.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+  var done,fin=false;window.__splash=new Promise(function(r){done=r});
+  /* ---- bunga higanbana (garis): tepal melengkung balik, benang sari seperti air mancur, putik, tangkai ---- */
+  var cx=200,cy=236,rad=function(a){return a*Math.PI/180},n1=function(v){return Math.round(v*10)/10},pet="",stm="",bul="";
+  /* delapan tepal panjang yang melengkung keluar lalu menekuk balik */
+  [-106,-74,-134,-46,-162,-18,-190,10].forEach(function(a){
+    var u=[Math.cos(rad(a)),Math.sin(rad(a))],d="M"+cx+" "+cy+"C"+n1(cx+u[0]*70)+" "+n1(cy+u[1]*70-18)+" "+n1(cx+u[0]*150)+" "+n1(cy+u[1]*150-52)+" "+n1(cx+u[0]*122)+" "+n1(cy+u[1]*122+42);
+    pet+='<path class="sp-pb" pathLength="1" d="'+d+'"/><path class="sp-ph" pathLength="1" d="'+d+'"/>';
+  });
+  /* sembilan benang sari panjang seperti air mancur, masing-masing berujung bulatan kecil */
+  [[-90,225],[-82,215],[-98,215],[-64,235],[-116,235],[-46,225],[-134,225],[-28,200],[-152,200]].forEach(function(s){
+    var u=[Math.cos(rad(s[0])),Math.sin(rad(s[0]))],L=s[1],ex=cx+u[0]*L,ey=cy+u[1]*L+60;
+    stm+='<path class="sp-st" pathLength="1" d="M'+cx+" "+cy+"C"+n1(cx+u[0]*L*.4)+" "+n1(cy+u[1]*L*.4-60)+" "+n1(cx+u[0]*L*.9)+" "+n1(cy+u[1]*L*.9-110)+" "+n1(ex)+" "+n1(ey)+'"/>';
+    bul+='<circle class="sp-bulb" cx="'+n1(ex)+'" cy="'+n1(ey)+'" r="4.5"/>';
+  });
+  var lily=el.querySelector(".sp-lily");
+  lily.insertAdjacentHTML("afterbegin",'<svg class="sp-svg" viewBox="0 0 400 440" aria-hidden="true"><g class="sp-in"><path class="sp-stem" pathLength="1" d="M200 240C195 290 207 355 198 432"/>'+stm+pet+bul+'</g></svg>');
+  var chs=[].slice.call(el.querySelectorAll(".sp-ch")),hc=el.querySelector(".sp-hc"),dotEl=el.querySelector(".sp-ch[data-dot]");
+  var wd=el.querySelector(".sp-word");
+  var hcr=function(){var r=hc.getBoundingClientRect();return{x:r.left,y:r.top}};
+  var lay=function(e){var w=wd.getBoundingClientRect();return{x:w.left+e.offsetLeft+e.offsetWidth/2,y:w.top+e.offsetTop+e.offsetHeight/2,t:w.top+e.offsetTop}};
+  var offs=function(i){var h=hcr(),c=lay(chs[i]);return{x:h.x-c.x,y:h.y-c.y}};
+  var M=null,DOTY=.12,DOTW=.52;
+  var meas=function(){if(M)return M;var h=hcr(),c=lay(dotEl),fs=parseFloat(getComputedStyle(dotEl).fontSize),W=lily.getBoundingClientRect().width;
+    M={x:c.x-h.x,y:c.t+fs*DOTY-h.y,k:(fs*DOTW)/(W*.85)};return M};
+  var tl=null;
+  var finish=function(){if(fin)return;fin=true;el.remove();document.removeEventListener("keydown",kd)};
+  var skip=function(){if(fin)return;try{tl&&tl.kill()}catch(e){}done();gsap.to(el,{opacity:0,duration:.4,ease:"power1.out",onComplete:finish})};
+  var kd=function(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")skip()};
+  el.addEventListener("click",skip);document.addEventListener("keydown",kd);
+  var start=function(){
+    if(fin)return;
+    tl=gsap.timeline({defaults:{ease:"power2.inOut"}});
+    /* 1. bunga menggambar dirinya sendiri */
+    tl.to(".sp-stem",{strokeDashoffset:0,duration:.9,ease:"power2.out"},.25)
+      .to(".sp-st",{strokeDashoffset:0,duration:1.25,stagger:.09,ease:"power2.out"},.55)
+      .to(".sp-pb,.sp-ph",{strokeDashoffset:0,duration:1.1,stagger:.05,ease:"power2.out"},.75)
+      .fromTo(".sp-bulb",{scale:0,opacity:0,transformOrigin:"50% 50%"},{scale:1,opacity:1,duration:.55,stagger:.07,ease:"back.out(2.6)"},1.75)
+      .fromTo(".sp-in",{scale:.93,transformOrigin:"50% 53.6%"},{scale:1,duration:2.4,ease:"power2.out"},.25)
+      .fromTo(".sp-skip",{opacity:0},{opacity:.45,duration:.8,ease:"power1.out"},1.2)
+      /* 2. satu denyut mekar */
+      .to(".sp-in",{scale:1.04,duration:.4,ease:"sine.inOut"},2.7)
+      .to(".sp-in",{scale:1,duration:.4,ease:"sine.inOut"},3.1)
+      /* 3. bunga mengecil menjadi titik huruf i, huruf-huruf mengembang keluar dari pusat bunga */
+      .to(".sp-stem",{opacity:0,duration:.5,ease:"power1.out"},3.2)
+      .to(".sp-skip",{opacity:0,duration:.4},3.2)
+      .to(".sp-pb",{strokeWidth:17,duration:1.5,ease:"power3.inOut"},3.2)
+      .to(".sp-ph",{strokeWidth:4,duration:1.5,ease:"power3.inOut"},3.2)
+      .to(".sp-st",{strokeWidth:6,duration:1.5,ease:"power3.inOut"},3.2)
+      .to(".sp-bulb",{scale:2,duration:1.5,ease:"power3.inOut"},3.2)
+      .to(lily,{x:function(){return meas().x},y:function(){return meas().y},scale:function(){return meas().k},duration:1.5,ease:"power3.inOut"},3.2)
+      .fromTo(".sp-ch",{x:function(i){return offs(i).x},y:function(i){return offs(i).y},scale:.15,opacity:0,filter:"blur(14px)"},{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)",duration:1.35,ease:"expo.out",stagger:.08},3.4)
+      .fromTo(".sp-tag",{opacity:0,y:14},{opacity:.8,y:0,duration:1,ease:"power3.out"},4.5)
+      /* 4. selesai: kunci logo menahan sebentar, lalu intro memudar dan landing dibangun */
+      .call(function(){done()},null,5.9)
+      .to([".sp-word",".sp-tag",lily],{scale:1.04,duration:1,ease:"power2.in"},5.9)
+      .to(el,{opacity:0,duration:.9,ease:"power1.inOut"},6.0)
+      .call(finish,null,6.95);
+  };
+  var wait=new Promise(function(r){setTimeout(r,1200)});
+  var fl=(document.fonts&&document.fonts.load)?document.fonts.load('400 80px "Federant"').catch(function(){}):Promise.resolve();
+  Promise.race([fl,wait]).then(start);
+  setTimeout(function(){if(!fin&&!tl)start()},1500);
+})();
+</script>
 <script>
 // Format: [soal, [pilihan], indeks jawaban benar (0=A), penjelasan]
 const Q0=[
