@@ -1005,6 +1005,55 @@ background:radial-gradient(110% 80% at var(--mx,28%) var(--my,0%),rgba(255,255,2
 @media(max-width:560px){.cal-d{min-height:54px;padding:6px}.cal-d .n{font-size:15px}.cal-d.td .n{min-width:24px;height:24px;font-size:13px}.cal-g,.cal-wd{gap:2px}.cal-lg{gap:4px 12px}}
 @media(prefers-reduced-motion:reduce){.cal-d,.fc-t .rf,.fc-bar i,.ag-c span{transition:none}}
 </style>
+<style id="hm4-css">
+/* ===== Homepage: tidak polos. Bahasa spesimen tipografi dari landing (tanda registrasi, angka Federant besar, skala ukur) ===== */
+/* alasan motif: landing Cerise adalah lembar spesimen huruf; tanda sudut dan angka besar memakai bahasa yang sama, bukan hiasan acak */
+.hm .hx-pr,.hm .hx-cal{position:relative}
+.hm .hx-pr::before,.hm .hx-cal::before,.hm .hx-pr::after,.hm .hx-cal::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.hm .hx-pr::before,.hm .hx-cal::before{top:8px;left:8px;border-top:1.5px solid var(--hm-cr);border-left:1.5px solid var(--hm-cr)}
+.hm .hx-pr::after,.hm .hx-cal::after{right:8px;bottom:8px;border-right:1.5px solid var(--hm-cr);border-bottom:1.5px solid var(--hm-cr)}
+.hm .hx-dt{margin:0 0 6px;font:500 14px var(--f-sans);color:var(--mu)}
+.hm .hx-nx{margin:12px 0 0;max-width:46ch;font-size:14px;line-height:1.5;color:var(--mu)}
+.hm .hx-nx b{color:var(--tx);font-weight:600}
+.hm .hx-sn.hx-main{padding-top:0}
+.hm .hx-sn.hx-main b{font-size:clamp(56px,6vw,84px);line-height:.95;color:var(--hm-cr)}
+.hm .hx-pr .gg{stroke:var(--mu);stroke-dasharray:4 5;stroke-width:1.2;opacity:.75}
+.hm .hx-pr .gcap{margin:6px 0 0;font-size:12px;color:var(--mu)}
+.hm .hx-pr .st3{align-content:start}
+.hm .hx-pr .gv{fill:var(--tx);font:400 20px var(--f-serif)}
+.hm .hx-bc em{margin-right:12px;font:400 15px var(--f-serif);font-style:normal;color:var(--mu)}
+.hm .hx-tip{border-color:transparent;background:var(--tx);color:var(--bg)}
+.hm .hx-tip .hx-t,.hm .hx-tip #tp b{color:var(--bg)}
+.hm .hx-tip #tp small,.hm .hx-tip #tp span{color:color-mix(in srgb,var(--bg) 74%,transparent)}
+.hm .hx-tip .chip{border-color:color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg)}
+.hm .hx-tip .chip:hover{border-color:var(--bg)}
+.hm .hx-tip :is(button,input,.chip):focus-visible{outline-color:var(--bg)}
+.fc-t .rt{fill:none;stroke:var(--mu);stroke-width:3;stroke-dasharray:.9 4.127;opacity:.6}
+.fc-t .rb,.fc-t .rf{stroke-width:2.6}
+.fc-t b{font-size:clamp(34px,3.4vw,46px)}
+.fc-l{margin:0 0 12px;text-align:center;font-size:13px;color:var(--mu)}
+.cal-wd{gap:0}
+.cal-g{gap:0;grid-auto-rows:1fr;border-top:1px solid var(--hm-ln)}
+.cal-d{justify-content:flex-start;gap:4px;min-height:96px;border:0;border-bottom:1px solid var(--hm-ln);border-radius:0}
+.cal-d:not(:nth-child(7n)){border-right:1px solid var(--hm-ln)}
+.cal-d:hover{background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.cal-d.on{box-shadow:inset 0 0 0 2px var(--hm-cr);background:color-mix(in srgb,var(--hm-cr) 8%,transparent)}
+.cal-d:nth-child(7n) .n,.cal-d:nth-child(7n+6) .n{color:var(--mu)}
+.cal-d.td .n{color:#fff}
+.cal-d .ct{display:none;flex-direction:column;gap:2px;width:100%;min-width:0}
+.cal-d .cx{display:flex;align-items:center;gap:5px;min-width:0;padding:1px 5px;overflow:hidden;border-radius:4px;background:color-mix(in srgb,var(--tx) 9%,transparent);font-size:11px;line-height:1.55;white-space:nowrap;text-overflow:ellipsis}
+.cal-d .cx.q{background:color-mix(in srgb,var(--hm-cr) 16%,transparent)}
+.cal-d .cx.m{background:none;color:var(--mu);padding-left:0}
+.cal-d .cx.dn{opacity:.5;text-decoration:line-through}
+.cal-d .mk{margin-top:auto}
+@media(min-width:901px){.cal-d .ct{display:flex}.cal-d .mk{display:none}}
+.ag-dn{display:flex;align-items:center;gap:14px}
+.ag-num{font:400 clamp(48px,5vw,68px)/.9 var(--f-serif)}
+.ag-dn small{display:block;margin-bottom:2px}
+.hm .hx-lp li i{font-size:44px;color:var(--mu)}
+@media(max-width:560px){.cal-d{min-height:54px}.ag-num{font-size:48px}}
+@media(max-width:700px){.hm .hx-sn.hx-main b{font-size:40px}.hm .hx-pr .st3{grid-template-columns:1.4fr 1fr 1fr}.hm .hx-bc button{grid-template-columns:minmax(0,1fr) 64px 34px;gap:10px}}
+</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Cerise">
@@ -1061,7 +1110,7 @@ background:radial-gradient(110% 80% at var(--mx,28%) var(--my,0%),rgba(255,255,2
   var tl=null;
   var finish=function(){if(fin)return;fin=true;el.remove();document.removeEventListener("keydown",kd)};
   var skip=function(){if(fin)return;try{tl&&tl.kill()}catch(e){}done();gsap.to(el,{opacity:0,duration:.4,ease:"power1.out",onComplete:finish})};
-  var kd=function(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")skip()};
+  var kd=function(e){if(!el.isConnected){document.removeEventListener("keydown",kd);return}if(e.key==="Escape"||e.key==="Enter"||e.key===" ")skip()};
   el.addEventListener("click",skip);document.addEventListener("keydown",kd);
   var start=function(){
     if(fin)return;
@@ -1646,14 +1695,14 @@ function home(){
   const faq=[["What is phonetics?","Phonetics studies how speech sounds are produced, transmitted and heard. Phonology studies how those sounds work as a system in a language."],["Is my progress saved?","Yes, in this browser only. Clearing site data or switching device starts you fresh."],["How does the AI tutor work?","It uses Google Gemini. Open it from the menu or the round button at the bottom right, then add your own API key with the ⚙ button. The key stays in your browser."],["How do I switch courses?","Open Courses in the navigation bar and pick one."]];
   const steps=[["Read","One topic at a time."],["Quiz","Then read each explanation."],["Review","Retry what you missed. Ask the tutor."]];
   app.innerHTML=`<div class="hm">
-  <header class="hx hx-hero"><div><h1 class="hh">${g}${nama?", "+esc(nama):""}.</h1><input id="nm" class="nm2" placeholder="Your name" aria-label="Your name" maxlength="20" value="${esc(nama)}" autocomplete="off"></div><div class="hx-go"><span class="hx-num" aria-hidden="true">0${COURSES.length}</span><div><b>Courses</b><button class="btn" id="oc">Open courses</button></div></div></header>
-  <div class="hx hx-desk"><section class="hx-cal cp" id="cal" aria-label="Study calendar"></section><aside class="hx-ag cp" id="cag" aria-label="Day agenda"></aside>
+  <header class="hx hx-hero"><div><p class="hx-dt">${new Intl.DateTimeFormat("en",{weekday:"long",day:"numeric",month:"long"}).format(new Date())}</p><h1 class="hh">${g}${nama?", "+esc(nama):""}.</h1><input id="nm" class="nm2" placeholder="Your name" aria-label="Your name" maxlength="20" value="${esc(nama)}" autocomplete="off"><p class="hx-nx" id="hxNx"></p></div><div class="hx-go"><span class="hx-num" aria-hidden="true">0${COURSES.length}</span><div><b>Courses</b><button class="btn" id="oc">Open courses</button></div></div></header>
+  <div class="hx hx-desk">
   <section class="hx-pr" aria-labelledby="prT"><div class="hx-h"><h3 class="hx-t" id="prT">Progress</h3><div class="pills"><span class="pill">Best ${best}%</span><span class="pill">Last ${lastP}%</span></div></div>
-    <div class="pg-row"><div class="curve">${ps.length>=2?curveSvg(cv12):'<div class="empty"><svg viewBox="0 0 600 220" aria-hidden="true"><path d="M28 170C120 150 170 90 260 110S420 40 572 30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round"/></svg><p>Two quizzes draw your curve.</p></div>'}</div>
-    <div class="st3"><div class="hx-sn"><b data-n="${tot}">0</b><span>Topics studied</span></div><div class="hx-sn"><b data-n="${hs.length}">0</b><span>Quizzes taken</span></div><div class="hx-sn"><b data-n="${acc}" data-s="%">0</b><span>Accuracy</span></div></div></div>
-    <ul class="hx-bc" aria-label="Progress by course">${COURSES.map((c,i)=>{const n=seenOf(c),t=c.top.length;return`<li><button type="button" data-c="${i}" aria-label="${esc(c.t)}: ${n} of ${t} topics studied. Open course"><span>${esc(c.t)}</span><i style="--p:${t?Math.round(n/t*100):0}%"></i><b>${n}/${t}</b></button></li>`}).join("")}</ul>
+    <div class="pg-row"><div class="curve">${ps.length>=2?curveSvg(cv12)+'<p class="gcap">Dashed line: 80% goal</p>':'<div class="empty"><svg viewBox="0 0 600 220" aria-hidden="true"><path d="M28 170C120 150 170 90 260 110S420 40 572 30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round"/></svg><p>Two quizzes draw your curve.</p></div>'}</div>
+    <div class="st3"><div class="hx-sn hx-main"><b data-n="${acc}" data-s="%">0</b><span>Accuracy</span></div><div class="hx-sn"><b data-n="${hs.length}">0</b><span>Quizzes taken</span></div><div class="hx-sn"><b data-n="${tot}">0</b><span>Topics studied</span></div></div></div>
+    <ul class="hx-bc" aria-label="Progress by course">${COURSES.map((c,i)=>{const n=seenOf(c),t=c.top.length;return`<li><button type="button" data-c="${i}" aria-label="${esc(c.t)}: ${n} of ${t} topics studied. Open course"><span><em>0${i+1}</em>${esc(c.t)}</span><i style="--p:${t?Math.round(n/t*100):0}%"></i><b>${n}/${t}</b></button></li>`}).join("")}</ul>
     <button class="hx-rs" id="rs">Reset progress</button></section>
-  <div class="hx-r2"><section class="hx-fc cp" id="cfc" aria-label="Focus timer"></section><section class="hx-tip" aria-labelledby="tpT"><h3 class="hx-t sm" id="tpT">Quick tip</h3><div id="tp"></div></section></div></div>
+  <div class="hx-r2"><section class="hx-fc cp" id="cfc" aria-label="Focus timer"></section><section class="hx-tip" aria-labelledby="tpT"><h3 class="hx-t sm" id="tpT">Quick tip</h3><div id="tp"></div></section></div><section class="hx-cal cp" id="cal" aria-label="Study calendar"></section><aside class="hx-ag cp" id="cag" aria-label="Day agenda"></aside></div>
   <section class="hx hx-lp" aria-labelledby="lpT"><h3 class="hx-t" id="lpT">Study loop</h3><ol>${steps.map(([t,d],i)=>`<li><i>0${i+1}</i><b>${t}</b><span>${d}</span></li>`).join("")}</ol></section>
   <section class="arch arch-side"><div><span class="tag">Archive</span><h3 class="hs-t" data-fx="words">Keep what matters.</h3><p>Save topics and your own files. Tap one to ask the tutor.</p></div><div id="arc"></div></section>
   <section class="faq"><span class="tag">FAQ</span><h3 class="hs-t" data-fx="lines">Good to know.</h3><div class="nf" id="nf">${faq.map(([q,a],i)=>`<div class="nf-item" data-open="false"><h4 class="nf-h"><button type="button" class="nf-q" aria-expanded="false" aria-controls="nfa${i}"><span class="nf-qt">${q}</span><span class="nf-ico" aria-hidden="true"></span></button></h4><div class="nf-panel" id="nfa${i}" role="region"><div class="nf-inner"><div class="nf-a">${a}</div></div></div></div>`).join("")}<span class="nf-pool" aria-hidden="true"></span></div></section>
@@ -1701,7 +1750,9 @@ function mountCal(){
       const mk=q.slice(0,2).map(()=>'<i class="k-qd"></i>').join("")+ev.slice(0,4-Math.min(2,q.length)).map(mark).join("");
       const more=ev.length+q.length-(Math.min(2,q.length)+Math.min(ev.length,4-Math.min(2,q.length)));
       const lab=AD.format(d)+(ev.length?", "+ev.length+" planned":"")+(q.length?", "+q.length+" quiz taken":"")+(k===t?", today":"");
-      cells+=`<button type="button" class="cal-d${out?" out":""}${k===t?" td":""}${k===selK?" on":""}${lv?" h"+lv:""}" data-d="${k}" tabindex="${k===selK?0:-1}" aria-label="${lab}" aria-pressed="${k===selK}"><span class="n">${d.getDate()}</span><span class="mk">${mk}${more>0?`<b>+${more}</b>`:""}</span></button>`;
+      const chips=q.map(h=>`<span class="cx q"><i class="k-qd"></i>Quiz ${h.p}%</span>`).concat(ev.map(e=>`<span class="cx${e.done?" dn":""}"><i class="k-${e.k}"></i>${esc(e.t)}</span>`));
+      const ct=chips.slice(0,2).join("")+(chips.length>2?`<span class="cx m">+${chips.length-2} more</span>`:"");
+      cells+=`<button type="button" class="cal-d${out?" out":""}${k===t?" td":""}${k===selK?" on":""}${lv?" h"+lv:""}" data-d="${k}" tabindex="${k===selK?0:-1}" aria-label="${lab}" aria-pressed="${k===selK}"><span class="n">${d.getDate()}</span><span class="ct">${ct}</span><span class="mk">${mk}${more>0?`<b>+${more}</b>`:""}</span></button>`;
     }
     root.innerHTML=`<div class="cal-h"><h3 class="hx-t" id="calT" aria-live="polite">${MN.format(view)}</h3><div class="cal-nav"><button type="button" class="chip" data-nv="-1" aria-label="Previous month">&lsaquo;</button><button type="button" class="chip" data-nv="0">Today</button><button type="button" class="chip" data-nv="1" aria-label="Next month">&rsaquo;</button></div></div>
     <div class="cal-wd" aria-hidden="true">${WD.map(w=>`<span>${w}</span>`).join("")}</div>
@@ -1750,7 +1801,7 @@ function mountCal(){
     const d=pd(selK),ev=evOn(selK),q=(quizzes()[selK]||[]);
     const items=q.map(h=>{const ci=COURSES.findIndex(c=>c.id===h.c);return`<li class="ag-i qd"><span class="ag-m"><i class="k-qd"></i></span><div class="ag-b"><b>Quiz taken · ${h.p}%</b><small>${esc(cname(ci)||"Quiz")}</small></div></li>`}).join("")
      +ev.map(e=>{const ed=editing===e.id;return`<li class="ag-i${e.done?" dn":""}" data-id="${e.id}"><span class="ag-gr" aria-hidden="true"></span><label class="ag-c"><input type="checkbox" ${e.done?"checked":""} aria-label="Mark done: ${esc(e.t)}"><span></span></label><div class="ag-b">${ed?`<input class="ag-e" value="${esc(e.t)}" maxlength="60" aria-label="Edit title">`:`<b class="ag-t" title="Double-click to rename">${esc(e.t)}</b>`}<small><i class="k-${e.k}"></i>${KIND[e.k]}${e.tm?" · "+e.tm:""}${e.c>=0?" · "+esc(cname(e.c)):""}${e.k==="exam"?" · "+rel(e.d).toLowerCase():""}</small></div><div class="ag-a">${e.c>=0?`<button type="button" data-o="${e.c}" aria-label="Open course">Open</button>`:""}<button type="button" data-nx aria-label="Move to next day">→</button><button type="button" data-x aria-label="Delete ${esc(e.t)}">×</button></div></li>`}).join("");
-    ag.innerHTML=`<div class="ag-h"><div><small>${LD.format(d)}</small><h3 class="hx-t sm" id="agT">${SD.format(d)}</h3></div><span class="ag-cd">${rel(selK)}</span></div>
+    ag.innerHTML=`<div class="ag-h"><div class="ag-dn"><b class="ag-num" aria-hidden="true">${d.getDate()}</b><div><small>${LD.format(d)}</small><h3 class="hx-t sm" id="agT">${MN.format(d)}</h3></div></div><span class="ag-cd">${rel(selK)}</span></div>
     <ul class="ag-l" aria-labelledby="agT">${items||'<li class="ag-0">Nothing planned. Add something below or tap another day.</li>'}</ul>
     ${undo?`<div class="ag-u" role="status">Deleted. <button type="button" data-undo>Undo</button></div>`:""}
     <form class="ag-f" autocomplete="off"><label class="cal-sr" for="agQ">Add to this day</label><div class="ag-r"><input id="agQ" name="q" placeholder="quiz phonetics fri 7pm" maxlength="80"><button class="btn" type="submit">Add</button></div><p class="ag-p" id="agP" aria-live="polite">Type a plan. Day, time, and course are picked up.</p><label class="ag-rv"><input type="checkbox" name="rv" checked><span>Spaced review: +1, +3, +7 days</span></label></form>
@@ -1766,7 +1817,8 @@ function mountCal(){
     const st=streak(),ws=weekSess(),g=S.goal,fm=S.focus[today()]||0,rem=remain(),tot=T.m*60,pr=1-rem/tot;
     const gp=Math.min(1,ws/g);
     fc.innerHTML=`<div class="fc-h"><h3 class="hx-t sm">Focus</h3><div class="fc-md" role="group" aria-label="Timer length"><button type="button" data-m="25" aria-pressed="${T.m===25}">25 min</button><button type="button" data-m="5" aria-pressed="${T.m===5}">5 min</button></div></div>
-    <div class="fc-t"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rb" cx="50" cy="50" r="${R}"/><circle class="rf" id="fcR" cx="50" cy="50" r="${R}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}"/></svg><b id="fcT" role="timer" aria-live="off">${fmt2(rem)}</b></div>
+    <div class="fc-t"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rt" cx="50" cy="50" r="48"/><circle class="rb" cx="50" cy="50" r="${R}"/><circle class="rf" id="fcR" cx="50" cy="50" r="${R}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}"/></svg><b id="fcT" role="timer" aria-live="off">${fmt2(rem)}</b></div>
+    <p class="fc-l">${T.m===25?"Focus":"Break"}${fm?" · "+Math.round(fm/25)+" session"+(Math.round(fm/25)===1?"":"s")+" today":""}</p>
     <div class="fc-b"><button class="btn" type="button" id="fcGo">${T.run?"Pause":rem<tot?"Resume":"Start"}</button><button class="chip" type="button" id="fcRs">Reset</button></div>
     <div class="fc-s"><div><b>${st}</b><span>day streak</span></div><div><b>${fm}</b><span>min today</span></div><div class="fc-g"><b>${ws}/${g}</b><span>this week</span><span class="fc-gb"><button type="button" data-g="-1" aria-label="Lower weekly goal">−</button><button type="button" data-g="1" aria-label="Raise weekly goal">+</button></span></div></div>
     <div class="fc-bar" aria-hidden="true"><i style="width:${Math.round(gp*100)}%"></i></div>`;
@@ -1789,7 +1841,10 @@ function mountCal(){
     L.push("END:VCALENDAR");const b=new Blob([L.join("\r\n")],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cerise-calendar.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
   }
   /* ---------- event ---------- */
-  const redraw=()=>{drawCal(false);drawAg();drawFc()};
+  function drawNx(){const el=document.getElementById("hxNx");if(!el)return;const t=today(),n=new Date(),nm=pad(n.getHours())+":"+pad(n.getMinutes());
+    const up=S.ev.filter(e=>!e.done&&(e.d>t||(e.d===t&&(!e.tm||e.tm>=nm)))).sort((a,b)=>a.d.localeCompare(b.d)||(a.tm||"99").localeCompare(b.tm||"99"))[0];
+    el.innerHTML=up?`Next: <b>${esc(up.t)}</b> · ${rel(up.d).toLowerCase()}${up.tm?" at "+up.tm:""}`:"Nothing planned yet. Add a plan in the calendar below.";}
+  const redraw=()=>{drawCal(false);drawAg();drawFc();drawNx()};
   const onRoot=e=>{
     const nv=e.target.closest("[data-nv]");if(nv){const n=+nv.dataset.nv;if(n===0){selK=today();view=pd(selK);drawCal(true);drawAg();drawFc()}else{view=new Date(view.getFullYear(),view.getMonth()+n,1);drawCal(true)}return}
     const b=e.target.closest(".cal-d");if(b)pickDay(b.dataset.d,false);
@@ -1841,7 +1896,7 @@ function mountCal(){
     if(e.target.id==="fcGo"){if(T.run){T.left=remain();T.run=false}else{if(T.left<=0)T.left=T.m*60;T.end=Date.now()+T.left*1000;T.run=true}saveT();drawFc();return}
     if(e.target.id==="fcRs"){T.run=false;T.left=T.m*60;saveT();drawFc()}
   });
-  drawCal(false);drawAg();drawFc();
+  drawCal(false);drawAg();drawFc();drawNx();
   calKill=()=>{clearInterval(tmr);clearTimeout(undoT);document.removeEventListener("pointermove",pm);document.removeEventListener("pointerup",pu);document.removeEventListener("pointercancel",pu);root.removeEventListener("click",onRoot);calKill=null};
 }
 let faqKill=null;
@@ -2052,7 +2107,7 @@ function curveSvg(v){
   let d="M"+q[0][0]+" "+q[0][1];
   for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}
   const l=q[q.length-1];
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quiz score curve">`+[0,50,100].map(g=>`<line x1="${P}" x2="${W-P}" y1="${y(g)}" y2="${y(g)}" class="gl"/><text x="2" y="${y(g)+4}" class="gt">${g}</text>`).join("")+`<path d="${d} L${l[0]} ${H-P} L${q[0][0]} ${H-P}Z" class="ga"/><path d="${d}" class="gc" pathLength="1"/>`+q.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" class="gd"/>`).join("")+"</svg>";
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quiz score curve">`+[0,50,100].map(g=>`<line x1="${P}" x2="${W-P}" y1="${y(g)}" y2="${y(g)}" class="gl"/><text x="2" y="${y(g)+4}" class="gt">${g}</text>`).join("")+`<line x1="${P}" x2="${W-P}" y1="${y(80)}" y2="${y(80)}" class="gg"/><path d="${d} L${l[0]} ${H-P} L${q[0][0]} ${H-P}Z" class="ga"/><path d="${d}" class="gc" pathLength="1"/>`+q.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" class="gd"/>`).join("")+`<text x="${l[0]}" y="${l[1]-12}" text-anchor="end" class="gv">${v[v.length-1]}%</text></svg>`;
 }
 function contact(){
   view="contact";ctx="";const P=PROFIL;
